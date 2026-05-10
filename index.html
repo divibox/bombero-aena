@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0d12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bombero AENA">
+<meta name="description" content="Test de preparación oposición Bombero Aeronáutico AENA - 10 temas">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<title>🚒 Bombero AENA · Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d12;--bg2:#111520;--bg3:#161d2a;--bg4:#1c2538;
+  --border:#232d42;--border2:#2e3d5c;
+  --red:#e8322a;--red2:#ff5a50;--red3:#ff8078;
+  --amber:#f59e0b;--amber2:#fbbf24;
+  --green:#10b981;--green2:#34d399;
+  --blue:#3b82f6;--blue2:#60a5fa;
+  --text:#e8edf5;--text2:#8fa3c0;--text3:#4a5e7a;
+  --mono:'Share Tech Mono',monospace;
+  --head:'Barlow Condensed',sans-serif;
+  --body:'Rajdhani',sans-serif;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--body);
+  min-height:100dvh;font-size:16px;overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%,rgba(232,50,42,0.12),transparent),
+    radial-gradient(ellipse 60% 40% at 80% 80%,rgba(59,130,246,0.06),transparent);
+}
+/* scanlines */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.025) 3px,rgba(0,0,0,0.025) 4px);
+}
+
+/* ── HEADER ── */
+.hdr{
+  background:rgba(10,13,18,0.95);backdrop-filter:blur(12px);
+  border-bottom:2px solid var(--red);
+  padding:10px 16px;display:flex;align-items:center;gap:10px;
+  position:sticky;top:0;z-index:100;
+}
+.hdr-icon{font-size:26px;line-height:1}
+.hdr-info{flex:1}
+.hdr-title{font-family:var(--head);font-weight:900;font-size:20px;letter-spacing:2px;color:#fff;line-height:1}
+.hdr-sub{font-family:var(--mono);font-size:10px;color:var(--text2);letter-spacing:1px;margin-top:2px}
+.hdr-badge{
+  font-family:var(--mono);font-size:10px;background:var(--red);color:#fff;
+  padding:3px 8px;border-radius:4px;letter-spacing:1px;white-space:nowrap;
+}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:calc(100dvh - 56px);padding:16px}
+.screen.active{display:block}
+
+/* ── HOME ── */
+.home-hero{
+  text-align:center;padding:28px 0 20px;
+}
+.home-flame{font-size:56px;line-height:1;display:block;
+  filter:drop-shadow(0 0 20px rgba(232,50,42,0.6));
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.home-title{
+  font-family:var(--head);font-weight:900;font-size:clamp(28px,7vw,42px);
+  letter-spacing:4px;color:#fff;text-transform:uppercase;margin-top:12px;
+}
+.home-sub{
+  font-family:var(--mono);font-size:11px;color:var(--text2);
+  letter-spacing:2px;margin-top:6px;
+}
+.home-divider{
+  height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);
+  margin:20px 0;
+}
+.section-label{
+  font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:3px;
+  color:var(--red2);text-transform:uppercase;margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Modo cards */
+.mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.mode-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:18px 14px;cursor:pointer;transition:all .2s;text-align:center;
+  position:relative;overflow:hidden;
+}
+.mode-card:hover,.mode-card:active{border-color:var(--red);transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(232,50,42,0.2)}
+.mode-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:0;
+  transition:opacity .2s;
+}
+.mode-card:hover::before{opacity:1}
+.mode-card-icon{font-size:32px;display:block;margin-bottom:8px}
+.mode-card-title{font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:1px}
+.mode-card-desc{font-size:12px;color:var(--text2);margin-top:4px}
+.mode-card.full{grid-column:1/-1;padding:14px 20px;display:flex;align-items:center;gap:16px;text-align:left}
+.mode-card.full .mode-card-icon{font-size:28px;margin-bottom:0}
+.mode-card.full .mode-card-title{font-size:18px}
+
+/* Stats bar */
+.stats-bar{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:14px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--head);font-weight:900;font-size:26px;line-height:1}
+.stat-num.green{color:var(--green2)}
+.stat-num.red{color:var(--red2)}
+.stat-num.amber{color:var(--amber2)}
+.stat-lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.5px}
+
+/* ── TOPIC SELECTOR ── */
+.topic-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.topic-btn{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:14px 16px;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:12px;
+}
+.topic-btn:hover,.topic-btn:active{border-color:var(--red);background:var(--bg3)}
+.topic-num{
+  font-family:var(--mono);font-size:11px;color:var(--red2);
+  background:rgba(232,50,42,0.12);border:1px solid rgba(232,50,42,0.3);
+  padding:4px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0;
+}
+.topic-info{flex:1}
+.topic-name{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.5px}
+.topic-count{font-family:var(--mono);font-size:10px;color:var(--text2);margin-top:2px}
+.topic-score{
+  font-family:var(--mono);font-size:13px;font-weight:bold;
+  padding:4px 8px;border-radius:6px;white-space:nowrap;
+}
+.topic-score.none{color:var(--text3);background:rgba(255,255,255,0.03)}
+.topic-score.low{color:var(--red2);background:rgba(232,50,42,0.1)}
+.topic-score.mid{color:var(--amber2);background:rgba(245,158,11,0.1)}
+.topic-score.high{color:var(--green2);background:rgba(16,185,129,0.1)}
+
+/* ── TEST SCREEN ── */
+.test-header{margin-bottom:14px}
+.test-meta{
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;
+}
+.test-tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:1px;
+  padding:3px 10px;border-radius:20px;
+}
+.test-tag.tema{background:rgba(232,50,42,0.15);color:var(--red2);border:1px solid rgba(232,50,42,0.3)}
+.test-tag.prog{background:rgba(59,130,246,0.1);color:var(--blue2);border:1px solid rgba(59,130,246,0.2)}
+.progress-wrap{background:var(--bg3);border-radius:4px;height:4px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--red),var(--amber));border-radius:4px;transition:width .3s}
+
+.question-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:18px;margin-bottom:14px;
+  border-left:3px solid var(--red);
+}
+.question-num{font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:8px;letter-spacing:1px}
+.question-text{font-size:16px;line-height:1.5;font-weight:500}
+
+.options-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.opt-btn{
+  background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r);
+  padding:12px 14px;cursor:pointer;transition:all .2s;
+  display:flex;align-items:flex-start;gap:10px;text-align:left;
+  font-family:var(--body);font-size:15px;color:var(--text);line-height:1.4;
+}
+.opt-btn:hover:not([disabled]){border-color:var(--blue);background:rgba(59,130,246,0.06)}
+.opt-btn:active:not([disabled]){transform:scale(0.99)}
+.opt-letter{
+  font-family:var(--mono);font-size:12px;font-weight:bold;
+  background:var(--bg3);border:1px solid var(--border);
+  width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .2s;
+}
+.opt-btn.correct{border-color:var(--green) !important;background:rgba(16,185,129,0.1) !important}
+.opt-btn.correct .opt-letter{background:var(--green);color:#000;border-color:var(--green)}
+.opt-btn.wrong{border-color:var(--red) !important;background:rgba(232,50,42,0.1) !important}
+.opt-btn.wrong .opt-letter{background:var(--red);color:#fff;border-color:var(--red)}
+.opt-btn[disabled]{cursor:default}
+
+.feedback-box{
+  background:var(--bg3);border-radius:var(--r);padding:14px 16px;
+  border-left:3px solid var(--green);margin-bottom:14px;
+  font-size:14px;line-height:1.5;color:var(--text2);display:none;
+}
+.feedback-box.wrong{border-color:var(--red)}
+.feedback-box.show{display:block}
+
+.next-btn{
+  width:100%;padding:14px;border:none;border-radius:var(--r);cursor:pointer;
+  font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:2px;
+  text-transform:uppercase;transition:all .2s;display:none;
+}
+.next-btn.show{display:block}
+.next-btn.primary{background:var(--red);color:#fff}
+.next-btn.primary:hover{background:var(--red2)}
+.next-btn.finish{background:linear-gradient(135deg,var(--red),var(--amber));color:#fff}
+
+/* live score */
+.live-score{
+  display:flex;gap:12px;margin-bottom:12px;
+}
+.live-box{
+  flex:1;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:8px;text-align:center;
+}
+.live-num{font-family:var(--head);font-weight:900;font-size:22px;line-height:1}
+.live-lbl{font-family:var(--mono);font-size:9px;color:var(--text2);letter-spacing:1px;margin-top:2px}
+
+/* ── RESULTS ── */
+.results-hero{
+  text-align:center;padding:30px 0 20px;
+}
+.results-score{
+  font-family:var(--head);font-weight:900;font-size:clamp(56px,15vw,80px);
+  line-height:1;
+  background:linear-gradient(135deg,var(--red2),var(--amber2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.results-pct{font-family:var(--mono);font-size:14px;color:var(--text2);margin-top:4px}
+.results-verdict{
+  font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:2px;
+  margin-top:12px;padding:8px 20px;border-radius:30px;display:inline-block;
+}
+.results-verdict.pass{background:rgba(16,185,129,0.15);color:var(--green2);border:1px solid rgba(16,185,129,0.3)}
+.results-verdict.fail{background:rgba(232,50,42,0.15);color:var(--red2);border:1px solid rgba(232,50,42,0.3)}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.res-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px;text-align:center;
+}
+.res-big{font-family:var(--head);font-weight:900;font-size:32px;line-height:1}
+.res-lbl{font-size:12px;color:var(--text2);margin-top:4px}
+.res-bar-wrap{background:var(--bg3);border-radius:4px;height:8px;margin-top:8px;overflow:hidden}
+.res-bar{height:100%;border-radius:4px}
+
+.btn-row{display:flex;flex-direction:column;gap:8px}
+.btn-primary{
+  width:100%;padding:14px;border:none;border-radius:var(--r);cursor:pointer;
+  font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:2px;
+  text-transform:uppercase;background:var(--red);color:#fff;transition:all .2s;
+}
+.btn-primary:hover{background:var(--red2)}
+.btn-sec{
+  width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;
+  font-family:var(--head);font-weight:600;font-size:15px;letter-spacing:1px;
+  text-transform:uppercase;background:transparent;color:var(--text2);transition:all .2s;
+}
+.btn-sec:hover{border-color:var(--red);color:var(--text)}
+
+/* ── BACK BTN ── */
+.back-btn{
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11px;color:var(--text2);
+  background:none;border:1px solid var(--border);border-radius:8px;
+  padding:6px 12px;cursor:pointer;margin-bottom:16px;transition:all .2s;
+}
+.back-btn:hover{border-color:var(--red2);color:var(--text)}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:10px 20px;font-family:var(--mono);font-size:12px;
+  z-index:9999;transition:transform .3s;white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── INSTALL BANNER ── */
+.install-banner{
+  background:linear-gradient(135deg,rgba(232,50,42,0.15),rgba(59,130,246,0.1));
+  border:1px solid rgba(232,50,42,0.3);border-radius:var(--r);
+  padding:12px 14px;margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  transition:all .2s;
+}
+.install-banner:hover{border-color:var(--red2)}
+.install-banner-text{flex:1;font-size:13px;color:var(--text2)}
+.install-banner-text strong{color:var(--text);display:block;font-family:var(--head);font-size:14px;letter-spacing:.5px}
+.install-banner-btn{
+  font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:1px;
+  background:var(--red);color:#fff;border:none;border-radius:8px;
+  padding:6px 12px;cursor:pointer;white-space:nowrap;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <span class="hdr-icon">🚒</span>
+  <div class="hdr-info">
+    <div class="hdr-title">BOMBERO AENA</div>
+    <div class="hdr-sub">TEST · OPOSICIÓN · 10 TEMAS</div>
+  </div>
+  <span class="hdr-badge" id="offlineBadge" style="display:none">OFFLINE</span>
+</header>
+
+<!-- SCREEN: HOME -->
+<div class="screen active" id="screenHome">
+  <div class="home-hero">
+    <span class="home-flame">🔥</span>
+    <div class="home-title">Preparación</div>
+    <div class="home-sub">BOMBERO AERONÁUTICO · AENA · SSEI</div>
+  </div>
+
+  <div id="installBanner" class="install-banner" style="display:none">
+    <span style="font-size:24px">📲</span>
+    <div class="install-banner-text">
+      <strong>Instalar app</strong>
+      Funciona offline · Galaxy S23 · Tab S8 · Win11
+    </div>
+    <button class="install-banner-btn" id="installBtn">INSTALAR</button>
+  </div>
+
+  <div class="home-divider"></div>
+
+  <div class="section-label">Modo de estudio</div>
+  <div class="mode-cards">
+    <div class="mode-card" onclick="showTopics()">
+      <span class="mode-card-icon">📚</span>
+      <div class="mode-card-title">Por Tema</div>
+      <div class="mode-card-desc">Selecciona el tema a repasar</div>
+    </div>
+    <div class="mode-card" onclick="startSimulacro()">
+      <span class="mode-card-icon">⏱️</span>
+      <div class="mode-card-title">Simulacro</div>
+      <div class="mode-card-desc">40 preguntas · todos los temas</div>
+    </div>
+    <div class="mode-card full" onclick="startFail()">
+      <span class="mode-card-icon">🎯</span>
+      <div class="mode-card-info">
+        <div class="mode-card-title">Repasar Fallos</div>
+        <div class="mode-card-desc">Solo preguntas que has fallado antes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-divider"></div>
+  <div class="section-label">Estadísticas</div>
+  <div class="stats-bar" id="homeStats">
+    <div class="stat-item"><div class="stat-num green" id="statCorrect">0</div><div class="stat-lbl">Correctas</div></div>
+    <div class="stat-item"><div class="stat-num red" id="statWrong">0</div><div class="stat-lbl">Falladas</div></div>
+    <div class="stat-item"><div class="stat-num amber" id="statPct">—</div><div class="stat-lbl">% Acierto</div></div>
+  </div>
+</div>
+
+<!-- SCREEN: TOPICS -->
+<div class="screen" id="screenTopics">
+  <button class="back-btn" onclick="showHome()">← INICIO</button>
+  <div class="section-label">Selecciona un tema</div>
+  <div class="topic-grid" id="topicGrid"></div>
+</div>
+
+<!-- SCREEN: TEST -->
+<div class="screen" id="screenTest">
+  <button class="back-btn" onclick="confirmBack()">← SALIR</button>
+  <div class="test-header">
+    <div class="test-meta">
+      <span class="test-tag tema" id="testLabel">T1</span>
+      <span class="test-tag prog" id="testProg">1/20</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+  </div>
+  <div class="live-score">
+    <div class="live-box"><div class="live-num" style="color:var(--green2)" id="liveOk">0</div><div class="live-lbl">✓ ACIERTOS</div></div>
+    <div class="live-box"><div class="live-num" style="color:var(--red2)" id="liveFail">0</div><div class="live-lbl">✗ FALLOS</div></div>
+    <div class="live-box"><div class="live-num" style="color:var(--amber2)" id="liveLeft">0</div><div class="live-lbl">RESTAN</div></div>
+  </div>
+  <div class="question-card">
+    <div class="question-num" id="qNum">PREGUNTA 1</div>
+    <div class="question-text" id="qText"></div>
+  </div>
+  <div class="options-grid" id="optionsGrid"></div>
+  <div class="feedback-box" id="feedbackBox"></div>
+  <button class="next-btn primary" id="nextBtn" onclick="nextQuestion()">SIGUIENTE →</button>
+</div>
+
+<!-- SCREEN: RESULTS -->
+<div class="screen" id="screenResults">
+  <div class="results-hero">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:8px">RESULTADO FINAL</div>
+    <div class="results-score" id="resScore">0/0</div>
+    <div class="results-pct" id="resPct">0%</div>
+    <div class="results-verdict" id="resVerdict">—</div>
+  </div>
+  <div class="results-grid">
+    <div class="res-card">
+      <div class="res-big" style="color:var(--green2)" id="resOk">0</div>
+      <div class="res-lbl">Correctas</div>
+      <div class="res-bar-wrap"><div class="res-bar" id="resOkBar" style="background:var(--green);width:0%"></div></div>
+    </div>
+    <div class="res-card">
+      <div class="res-big" style="color:var(--red2)" id="resFail">0</div>
+      <div class="res-lbl">Falladas</div>
+      <div class="res-bar-wrap"><div class="res-bar" id="resFailBar" style="background:var(--red);width:0%"></div></div>
+    </div>
+  </div>
+  <div id="resFeedback" style="font-family:var(--mono);font-size:12px;color:var(--text2);text-align:center;margin-bottom:16px"></div>
+  <div class="btn-row">
+    <button class="btn-primary" id="retryBtn" onclick="retryTest()">🔄 REPETIR TEST</button>
+    <button class="btn-sec" onclick="showTopics()">📚 ELEGIR TEMA</button>
+    <button class="btn-sec" onclick="showHome()">🏠 INICIO</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// BANCO DE PREGUNTAS — 10 TEMAS
+// ═══════════════════════════════════════════════════════════════════
+const TEMAS = [
+{
+  id:'T1',name:'Tecnología del Fuego y Agentes Extintores',icon:'🔥',
+  preguntas:[
+    {q:'¿Cuáles son los tres elementos del triángulo del fuego?',o:['Combustible, comburente y energía de activación','Combustible, oxígeno y temperatura','Calor, fuel y llama','Ignición, propagación y extinción'],a:0,e:'El triángulo del fuego se compone de: combustible (elemento que arde), comburente (normalmente oxígeno del aire) y energía de activación (que inicia la reacción).'},
+    {q:'¿Qué cuarto elemento añade el tetraedro del fuego al triángulo?',o:['La temperatura de ignición','La reacción en cadena','El punto de inflamación','La presión de vapor'],a:1,e:'El tetraedro añade la reacción en cadena a los tres del triángulo. La extinción de incendios puede lograrse eliminando cualquiera de los cuatro factores.'},
+    {q:'¿Cuál es la concentración mínima de oxígeno en el aire para que se produzca una combustión normal?',o:['21%','18%','15%','12%'],a:2,e:'Para que haya combustión se necesita una concentración mínima de O₂ de aproximadamente el 15%. Por debajo de este umbral el fuego se sofoca. El aire atmosférico contiene un 21% de O₂.'},
+    {q:'¿Qué tipo de fuego es el de clase "D"?',o:['Fuegos de gases','Fuegos de metales combustibles','Fuegos de grasas y aceites','Fuegos de líquidos inflamables'],a:1,e:'Clase D: fuegos de metales combustibles como magnesio, titanio, sodio, potasio o aluminio en polvo. Requieren agentes extintores especiales (polvo especial).'},
+    {q:'¿Cuál es la clasificación correcta de los fuegos clase "F"?',o:['Fuegos eléctricos de alta tensión','Fuegos de grasas y aceites de cocina','Fuegos de metales alcalinos','Fuegos de plásticos y polímeros'],a:1,e:'Clase F: fuegos de aceites y grasas vegetales o animales en aparatos de cocina. Requieren agentes específicos tipo "wet chemical" (producto húmedo).'},
+    {q:'¿Qué propiedad del agua la hace el agente extintor más difundido?',o:['Su bajo coste y elevado calor de vaporización','Su baja densidad y transparencia','Su compatibilidad con todos los fuegos','Su acción inhibidora de la reacción en cadena'],a:0,e:'El agua es el agente más usado por su abundancia, bajo coste y su elevado calor de vaporización (2.260 kJ/kg), que le permite absorber gran cantidad de energía calorífica enfriando eficazmente el combustible.'},
+    {q:'¿Qué volumen ocupa el vapor de agua respecto al agua líquida al evaporarse?',o:['700 veces mayor','1.700 veces mayor','3.400 veces mayor','170 veces mayor'],a:1,e:'Al evaporarse, el agua aumenta su volumen aproximadamente 1.700 veces. Esto permite desplazar y diluir el aire alrededor del fuego, contribuyendo a la sofocación.'},
+    {q:'¿Cuál es el principal mecanismo extintor de la espuma?',o:['Inhibición de la reacción en cadena','Enfriamiento por absorción de calor','Sofocación por formación de una capa aislante','Desalimentación por dilución del combustible'],a:2,e:'La espuma actúa principalmente por sofocación: forma una capa continua que aísla el combustible del oxígeno. También tiene acción de enfriamiento secundaria.'},
+    {q:'¿Qué significa la sigla AFFF?',o:['Aqueous Film Forming Foam — espuma formadora de película acuosa','Alcohol Free Fire Foam — espuma sin alcohol','Acidic Fluorine Fire Fighter — agente fluorado ácido','Aerial Foam Fire Fighter — espuma aérea'],a:0,e:'AFFF = Aqueous Film Forming Foam. Forma una película acuosa sobre la superficie del combustible que lo sella, impidiendo la evaporación y el contacto con el oxígeno.'},
+    {q:'¿A qué temperatura aproximada se sublima (pasa a gas) el CO₂ sólido (nieve carbónica)?',o:['−50°C','-78,5°C','−100°C','−40°C'],a:1,e:'El CO₂ sólido (nieve carbónica o hielo seco) sublima a −78,5°C a presión atmosférica. Al liberarse, produce gas frío que desplaza el O₂ y enfría el entorno.'},
+    {q:'¿Cuál es el número de identificación del Halón 1211?',o:['CF₃Br','CF₂ClBr','C₂F₄Br₂','CBrF₃'],a:1,e:'El Halón 1211 es el bromoclorodifluorometano (CF₂ClBr): 1 carbono, 2 flúor, 1 cloro, 1 bromo. Se usaba en extintores portátiles. Prohibido por el Protocolo de Montreal.'},
+    {q:'¿Cuál es el mecanismo de extinción principal del Polvo Químico Seco (PQS)?',o:['Enfriamiento del combustible','Sofocación por formación de capa','Inhibición de la reacción en cadena','Dilución del oxígeno'],a:2,e:'El PQS actúa principalmente por inhibición química de la reacción en cadena. Las partículas de polvo capturan los radicales libres que alimentan la combustión, interrumpiendo la cadena.'},
+    {q:'¿Qué tipo de fuego NO puede extinguirse con PQS convencional (base bicarbonato)?',o:['Fuegos clase B','Fuegos clase C','Fuegos clase A','Fuegos clase D'],a:2,e:'El PQS convencional (BC) no es eficaz en fuegos clase A (sólidos), ya que no penetra en las brasas. Para fuegos A se necesita PQS polivalente ABC (base fosfato amónico).'},
+    {q:'¿Cuál es el límite inferior de inflamabilidad (LII) de la gasolina aproximadamente?',o:['1,4%','3,2%','6,0%','9,5%'],a:0,e:'La gasolina tiene un LII de aproximadamente 1,4% y un LSI de 7,6%. Esto significa que en concentraciones de vapor en el aire entre 1,4% y 7,6% es explosiva/inflamable.'},
+    {q:'¿Cómo se llama la temperatura a la que un combustible emite suficientes vapores para inflamarse momentáneamente al acercar una llama?',o:['Temperatura de ignición','Temperatura de inflamación','Temperatura de autoignición','Temperatura de ebullición'],a:1,e:'Temperatura de inflamación (o punto de inflamación / flash point): temperatura mínima a la que un combustible emite vapores suficientes para inflamarse instantáneamente con una fuente de ignición externa, sin que la combustión se sostenga.'},
+    {q:'¿Por qué el CO₂ NO es adecuado para extinguir fuegos de metales clase D?',o:['Porque reacciona violentamente con los metales','Porque no desplaza suficiente oxígeno','Porque tiene temperatura de sublimación muy baja','Porque no inhibe la reacción en cadena'],a:0,e:'El CO₂ puede reaccionar violentamente con metales en combustión como el magnesio, lo que agrava el incendio. Los fuegos clase D requieren polvos especiales diseñados para cada metal.'},
+    {q:'¿Cuál de estas espumas es resistente al alcohol y a disolventes polares?',o:['AFFF estándar','FFFP','AR-AFFF (espuma resistente al alcohol)','Espuma de proteína'],a:2,e:'Las espumas AR-AFFF (Alcohol Resistant - AFFF) contienen polímeros que forman una membrana protectora cuando contactan con solventes polares como el alcohol, evitando que los destruyan.'},
+    {q:'¿Qué propagación del calor ocurre a través de un sólido conductor sin movimiento de materia?',o:['Convección','Radiación','Conducción','Sublimación'],a:2,e:'La conducción es la transmisión de calor a través de un medio sólido sin que se produzca desplazamiento de materia. Es característica de los metales buenos conductores térmicos.'},
+    {q:'¿Qué es la autoignición de un combustible?',o:['Inflamación al recibir una chispa eléctrica','Combustión espontánea al alcanzar una temperatura crítica sin fuente de ignición externa','Explosión por mezcla con oxidante','Ignición por radiación solar'],a:1,e:'La temperatura de autoignición (o ignición espontánea) es aquella a la que un combustible se inflama solo, sin necesidad de llama ni chispa externa. Depende del combustible y las condiciones del entorno.'},
+    {q:'¿Cuál es la principal diferencia entre deflagración y detonación?',o:['En la deflagración hay llamas y en la detonación no','La deflagración se propaga a velocidad subsónica y la detonación a velocidad supersónica','La deflagración solo ocurre en gases y la detonación en sólidos','La deflagración libera más energía que la detonación'],a:1,e:'Deflagración: propagación de la llama a velocidad subsónica (< velocidad del sonido). Detonación: propagación a velocidad supersónica con onda de choque. La detonación es mucho más destructiva.'},
+  ]
+},
+{
+  id:'T2',name:'Sistemas y Medios Manuales de Extinción',icon:'🧯',
+  preguntas:[
+    {q:'¿Cuál es el caudal mínimo que debe proporcionar una BIE de 25 mm?',o:['0,8 l/s','1,6 l/s','3,3 l/s','4,0 l/s'],a:1,e:'La BIE de 25 mm Ø debe proporcionar un caudal mínimo de 1,6 l/s en chorro o pulverizado. La de 45 mm proporciona 3,3 l/s (el doble aproximadamente).'},
+    {q:'¿Cuál es la longitud máxima de manguera de una BIE de 45 mm?',o:['30 m','25 m','20 m','15 m'],a:2,e:'La BIE de 45 mm Ø tiene mangueras de longitud máxima de 20 metros. La de 25 mm tiene 30 metros (más longitud pero menor caudal).'},
+    {q:'¿Entre qué valores debe encontrarse la presión que suministra una BIE?',o:['1 a 4 kg/cm²','2 a 5 kg/cm²','3 a 6 kg/cm²','4 a 8 kg/cm²'],a:2,e:'La presión suministrada por una BIE debe estar comprendida entre 3 kg/cm² y 6 kg/cm² (equivalente a 3 y 6 bar aproximadamente).'},
+    {q:'¿Qué diámetros de manguera se utilizan en los aeropuertos?',o:['20, 40, 60 mm','25, 45, 70 mm','30, 50, 80 mm','25, 50, 100 mm'],a:1,e:'En los aeropuertos se utilizan mangueras contra incendios de diámetros 25, 45 y 70 mm Ø. Los mangotes de aspiración de 110 mm se usan para la carga de cisterna.'},
+    {q:'¿Para qué se utilizan los mangotes de 110 mm en aeropuertos?',o:['Para conectar hidrantes de columna','Para realizar la aspiración de agua al vehículo VSSEI','Para distribuir agua a las BIEs','Para alimentar líneas de espuma'],a:1,e:'En aeropuertos se dispone de mangotes de 110 mm Ø utilizados para realizar la aspiración de agua al vehículo desde puntos de suministro, como depósitos o hidrantes especiales.'},
+    {q:'¿Qué tipo de hidrante se usa en zonas con bajas temperaturas frecuentes?',o:['Hidrante de columna húmeda','Hidrante de columna seca','Hidrante de arqueta enterrado','Hidrante de acera'],a:1,e:'Los hidrantes de columna seca se utilizan en climas fríos porque el agua permanece en la canalización subterránea (por encima de la línea de congelación) y solo entra en la columna al abrirla.'},
+    {q:'¿Cuál es la distancia máxima entre dos BIEs?',o:['30 m','40 m','50 m','60 m'],a:2,e:'La distancia máxima entre dos BIEs es de 50 metros, garantizando así la cobertura total del área protegida con el alcance de las mangueras (manguera + chorro).'},
+    {q:'¿Qué es un extintor portátil?',o:['Aparato fijo de extinción en paredes','Aparato autónomo que contiene un agente extintor y puede ser transportado por una persona','Vehículo pequeño con depósito de agua','Carrete de manguera semirrígida'],a:1,e:'El extintor portátil es un aparato autónomo que contiene un agente extintor en su interior, proyectable sobre el fuego por la acción de una presión interior. Es transportable por una persona.'},
+    {q:'¿Cada cuánto tiempo debe realizarse el mantenimiento trimestral de un extintor portátil?',o:['Cada mes','Cada 3 meses','Cada 6 meses','Cada año'],a:1,e:'La revisión trimestral del extintor la realiza el propio usuario o el personal del establecimiento cada 3 meses, verificando accesibilidad, precintos, estado externo y manómetro (si lo tiene).'},
+    {q:'¿Cuántos años es la vida máxima de un extintor portátil con retimbrados?',o:['10 años','15 años','20 años','25 años'],a:2,e:'Los extintores tienen un retimbrado quinquenal (cada 5 años) que se puede repetir un máximo de 3 veces. Así: 5+5+5+5 = 20 años de vida máxima útil.'},
+    {q:'¿Qué tipo de manguera mantiene su sección circular incluso sin presión interior?',o:['Manguera flexible plana','Manguera semirrígida','Manguera de lona','Manguera de doble capa'],a:1,e:'La manguera semirrígida (como la de las BIE de 25 mm) está fabricada con materiales que le permiten mantener su sección circular tanto con presión como sin ella, facilitando su despliegue.'},
+    {q:'¿Cuál es la presión mínima en la punta de lanza de una BIE?',o:['1 bar','2 bar','3 bar','4 bar'],a:1,e:'La presión mínima en la punta de lanza de cualquier BIE (25 o 45 mm) es de 2 bar. Por debajo de esta presión no se garantiza la eficacia del chorro.'},
+    {q:'¿Qué son los racores y para qué sirven?',o:['Boquillas lanzadoras de espuma','Piezas de unión estanca entre mangueras o elementos del sistema','Válvulas de corte en la red','Filtros de agua para sistemas de espuma'],a:1,e:'Los racores son piezas metálicas que permiten conectar de forma estanca tramos de manguera entre sí o con otros elementos (lanzas, hidrantes, bombas). Los más usados en España son los tipo Barcelona.'},
+    {q:'¿En qué orden se debe desplegar la manguera de 45 mm antes de abrirla?',o:['Se puede abrir la válvula y luego desplegar','Debe desplegarse totalmente ANTES de abrir la válvula','Se abre y se despliega al mismo tiempo','Se despliega a medias, se abre y se termina de desplegar'],a:1,e:'La manguera de 45 mm debe extenderse COMPLETAMENTE antes de abrir la válvula de la BIE, para evitar que la presión la enrede o dañe. La de 25 mm (semirrígida) no lo requiere.'},
+    {q:'¿Qué es un hidrante?',o:['Un tipo de extintor industrial de gran tamaño','Una toma de agua de una red de tuberías para suministrar caudal importante','Una BIE de exterior para edificios industriales','Un depósito elevado de agua para incendios'],a:1,e:'El hidrante es una toma de agua integrada en una red de tuberías de suministro, diseñada para proporcionar caudales importantes que permitan abastecer vehículos de bomberos o líneas de manguera.'},
+    {q:'¿Cuál es la altura de instalación del soporte de una BIE de 25 mm desde el suelo?',o:['0,70 a 1,20 m','0,90 a 1,70 m','1,00 a 1,80 m','0,50 a 1,00 m'],a:1,e:'El soporte de la BIE de 25 mm debe instalarse a una altura entre 0,90 y 1,70 m desde el suelo, garantizando accesibilidad y manejabilidad para el usuario.'},
+    {q:'¿Qué significa que un extintor sea de "polvo polivalente ABC"?',o:['Es eficaz exclusivamente en fuegos eléctricos A, B, C','Es eficaz en fuegos de sólidos (A), líquidos/grasas (B) y gases (C)','Tiene tres tipos de agente extintor diferentes','Solo se usa en aeropuertos categoría A, B y C'],a:1,e:'El PQS polivalente (base fosfato amónico) es eficaz en fuegos clase A (sólidos), B (líquidos/grasas) y C (gases). Se diferencia del polvo convencional (BC) en que sí cubre la clase A.'},
+    {q:'¿Qué sistema de mangueras usa las denominadas "gemelas" o "CORE"?',o:['Sistema de la BIE de 45 mm','Sistema de mangueras en aeropuertos para carga VSSEI','Sistema de las unidades hidráulicas de excarcelación','Sistema de rociadores automáticos'],a:1,e:'Los sistemas hidráulicos de rescate (como los de la unidad CORE) usan mangueras gemelas (dos conductos paralelos: presión e impulsión) o el sistema CORE (una manguera dentro de la otra) para alimentar las herramientas hidráulicas.'},
+    {q:'¿Para qué sirven las lanzas de agua regulables en el SSEI?',o:['Solo para chorro sólido en incendios de estructura','Permiten alternar entre chorro compacto, niebla y posición de corte','Para inyectar espumógeno en el conducto de agua','Solo para uso en incendios de aeronaves en tierra'],a:1,e:'Las lanzas regulables (tipo pistola o automáticas) permiten al bombero seleccionar el tipo de chorro: compacto (alcance), pulverizado (protección y sofocación) o nebulizado (refrigeración), adaptándose a cada situación.'},
+    {q:'¿Cuáles son los tres tipos de revisión periódica de los extintores?',o:['Mensual, anual y quinquenal','Trimestral, anual y quinquenal','Semestral, anual y bienal','Trimestral, semestral y anual'],a:1,e:'Las revisiones de los extintores son: Trimestral (por el usuario), Anual (por empresa mantenedora especializada) y Quinquenal (retimbrado y recarga completa). Mnemotecnia: "T-A-Q".'},
+  ]
+},
+{
+  id:'T3',name:'Vehículos SSEI',icon:'🚒',
+  preguntas:[
+    {q:'¿Qué significa la sigla VSSEI?',o:['Vehículo de Seguridad y Servicio en Emergencias de Incendio','Vehículo del Servicio de Salvamento y Extinción de Incendios','Vehículo Standarizado SSEI Europa Internacional','Vehículo Especial de Servicio de Extinción Industrial'],a:1,e:'VSSEI = Vehículo del Servicio de Salvamento y Extinción de Incendios. Son los vehículos específicos de los bomberos aeronáuticos para intervenir en emergencias en aeropuertos.'},
+    {q:'¿Qué documentación regula los VSSEI según la OACI?',o:['Doc. 9137 AN/898 (Manual de servicios de aeropuertos, Parte 1)','Anexo 14 de la OACI','NFPA 403','Todas las anteriores son normativa aplicable'],a:0,e:'El Doc. 9137 AN/898 de la OACI, Parte 1, es el documento principal de referencia para los VSSEI. También son de aplicación la norma NFPA 414 y la normativa AENA específica.'},
+    {q:'¿Cuál es la capacidad mínima de solución espumógena del VSSEI VP3 según categoría OACI?',o:['2.000 litros','4.500 litros','8.500 litros','12.000 litros'],a:1,e:'El VSSEI VP3 (Vehículo Pesado 3) debe tener una capacidad mínima de 4.500 litros de solución espumógena según los requerimientos de la categoría OACI.'},
+    {q:'¿En cuántos segundos debe estar operativo el primer VSSEI tras recibir la alerta?',o:['30 segundos','60 segundos','90 segundos','120 segundos'],a:1,e:'El primer VSSEI debe estar operativo en 60 segundos desde la recepción de la alerta. Este tiempo incluye la salida del parque y el inicio del desplazamiento hacia el punto de intervención.'},
+    {q:'¿Cuál es el tiempo máximo para que el VSSEI llegue al extremo de pista más alejado?',o:['1 minuto','2 minutos','3 minutos','5 minutos'],a:1,e:'El tiempo de respuesta operacional establece que el VSSEI debe llegar a cualquier punto del área de movimiento en un máximo de 2 minutos (durante condiciones de visibilidad normal).'},
+    {q:'¿Qué presión de trabajo tiene el sistema de PQS del VSSEI?',o:['5-8 bares','10-14 bares','15-20 bares','20-25 bares'],a:1,e:'El sistema de PQS en los VSSEI trabaja a una presión de 10 a 14 bares (según fabricante). La presurización se realiza con nitrógeno seco, independiente del sistema agua/espuma.'},
+    {q:'¿Cuál es el caudal de descarga del PQS por el monitor principal de un VP?',o:['125 kg/min','250 kg/min','400 kg/min','600 kg/min'],a:2,e:'El monitor principal de PQS de un VSSEI VP descarga aproximadamente 400 kg/min con un alcance de 20 metros. La lanza manual (carrete 25 mm) descarga 125 kg/min con alcance de 8-10 m.'},
+    {q:'¿Qué es el monitor de techo o "roof turret" de un VSSEI?',o:['Un cañón lanzaespuma instalado en el techo del vehículo','Una cámara de vigilancia en el techo','Un sistema de comunicaciones de largo alcance','Una baliza de señalización luminosa'],a:0,e:'El monitor de techo (roof turret) es un cañón lanzaagua/espuma instalado en la parte superior del vehículo que permite proyectar agente extintor desde arriba, cubriendo grandes distancias y ángulos.'},
+    {q:'¿Qué capacidad tienen los depósitos de PQS de los VSSEI?',o:['50-100 kg','125-250 kg','300-500 kg','600-1000 kg'],a:1,e:'Los depósitos de PQS de los VSSEI tienen capacidades de 125 a 250 kg. Están construidos en acero inoxidable y se presurizan con nitrógeno seco.'},
+    {q:'¿Qué sistema de propulsión alternativa al diésel utilizan algunos VSSEI modernos?',o:['Gas natural','Propano','Hidrógeno','Energía solar'],a:2,e:'Algunos VSSEI modernos incorporan propulsión por hidrógeno o sistemas híbridos (diésel-eléctrico), reduciendo emisiones y ruido. Es una tendencia creciente en los aeropuertos más avanzados.'},
+    {q:'¿Cuántos puntos de contacto se deben mantener al subir o bajar del VSSEI?',o:['Dos puntos','Tres puntos','Cuatro puntos','No hay norma específica'],a:1,e:'Al subir o bajar del vehículo se deben mantener 3 puntos de contacto en todo momento (por ejemplo, dos pies + una mano, o dos manos + un pie) enfrentado hacia el interior de la cabina.'},
+    {q:'¿Qué tipo de bomba utilizan principalmente los VSSEI para impulsar agua y espuma?',o:['Bomba de pistón','Bomba centrífuga','Bomba peristáltica','Bomba de diafragma'],a:1,e:'Los VSSEI utilizan principalmente bombas centrífugas, que son adecuadas para mover grandes caudales de agua y espuma a las presiones de trabajo requeridas en la extinción.'},
+    {q:'¿Cuál es la altura máxima de aspiración de agua para una bomba de VSSEI?',o:['5 m','7,5 m','10 m','12 m'],a:1,e:'La altura máxima de aspiración de agua para la bomba de un VSSEI es de 7,5 metros. A esa altura se opera al 75% de las RPM hasta crear vacío y cargar la cisterna.'},
+    {q:'¿Qué función tiene el sistema "CAFS" en los VSSEI modernos?',o:['Sistema de comunicaciones de alta frecuencia','Compressed Air Foam System: sistema de espuma comprimida con aire','Control automático de frenos de seguridad','Sistema de carga de agentes especiales'],a:1,e:'CAFS (Compressed Air Foam System) inyecta aire comprimido en la mezcla agua-espumógeno, generando una espuma muy ligera y estable con menor consumo de agua y mayor capacidad de adherencia.'},
+    {q:'¿Cuál es el agente extintor principal que portan los VSSEI en los aeropuertos?',o:['CO₂ a alta presión','Polvo seco ABC','Espuma (AFFF o AR-AFFF)','Halón 1301'],a:2,e:'Los VSSEI aeroportuarios portan principalmente espuma (AFFF o AR-AFFF) como agente extintor principal, junto con agua. También llevan PQS como complemento para fuegos de clase B/C.'},
+    {q:'¿Qué referencia normativa de la AESA regula el mantenimiento preventivo de los VSSEI?',o:['IT A-DAU-SSEI-01-1.0','NFPA 414','Doc. 9137 Parte 7','FAR 139'],a:0,e:'La Instrucción Técnica IT A-DAU-SSEI-01-1.0 de AESA regula el programa de mantenimiento preventivo de los vehículos VSSEI en los aeropuertos españoles.'},
+    {q:'¿Qué se debe hacer si el motor del VSSEI debe quedar en marcha en local cerrado?',o:['Está permitido siempre que sea menos de 5 minutos','No se debe dejar el motor en marcha en locales cerrados sin tubo de evacuación de gases','Se puede hacer con las ventanas abiertas','Está totalmente prohibido en cualquier circunstancia'],a:1,e:'No se debe dejar el motor en marcha en locales cerrados sin un tubo de evacuación de gases, por riesgo de intoxicación por monóxido de carbono (CO) en el parque de bomberos.'},
+    {q:'¿Cuántas funciones de comunicación debe tener como mínimo un VSSEI?',o:['2 (radio aeronáutica y señal acústica)','3 (aeronáutica, entre vehículos y acústica)','5 (aeronáutica, entre vehículos, acústica, interna y portátil para JD)','4 (aeronáutica, interna, acústica y TETRA)'],a:2,e:'Los VSSEI deben disponer de: radio aeronáutica, radio entre vehículos/servicios, equipo acústico (sirenas/megafonía), comunicación interna conductor-equipo y comunicación portátil para el jefe de dotación cuando se apea.'},
+    {q:'¿Qué es el "proporcionador" en el sistema de espuma del VSSEI?',o:['Depósito adicional de agua de reserva','Sistema que mezcla el espumógeno con el agua en la proporción correcta','Bomba de alta presión para el monitor','Válvula de regulación del caudal del PQS'],a:1,e:'El proporcionador es el componente que mezcla el espumógeno concentrado con el agua en la proporción adecuada (típicamente 1%, 3% o 6% según el producto) para obtener la solución espumante lista para usar.'},
+    {q:'¿Qué tipo de inductor funciona por efecto Venturi sin necesidad de bomba propia?',o:['Proporcionador de inyección por bomba','Inductor Venturi intercalado en la conducción','Proporcionador de membrana','Dosificador neumático de presión'],a:1,e:'El inductor Venturi se intercala en la conducción de agua. El flujo de agua crea una depresión (efecto Venturi) que aspira el espumógeno de un recipiente a presión atmosférica sin necesitar bomba adicional.'},
+  ]
+},
+{
+  id:'T4',name:'EPI — Equipos de Protección Individual',icon:'🦺',
+  preguntas:[
+    {q:'¿Cuántas categorías de EPI existen según la normativa?',o:['2 categorías','3 categorías','4 categorías','5 categorías'],a:1,e:'Existen 3 categorías de EPI: Categoría I (riesgos menores), Categoría II (riesgos de grado medio o elevado) y Categoría III (riesgos mortales o irreversibles).'},
+    {q:'¿A qué categoría pertenecen el ERA y el traje NBQ nivel 3?',o:['Categoría I','Categoría II','Categoría III','No están clasificados'],a:2,e:'El ERA (Equipo de Respiración Autónoma) y el traje NBQ nivel 3 pertenecen a la Categoría III, que cubre riesgos mortales o irreversibles. Son los EPI más exigentes en certificación.'},
+    {q:'¿Cuáles son los 4 grandes tipos de riesgo a los que se expone el bombero?',o:['Eléctrico, mecánico, biológico y químico','Térmico, químico, radiactivo y derivados de la intervención','Biológico, químico, radiactivo y físico','Calor, humo, caídas y cortaduras'],a:1,e:'Los 4 riesgos son: Térmico (calor), Químico (sustancias), Radiactivo (radiaciones α, β, γ) y Derivados (eléctricos, cortes, golpes, caídas). Mnemotecnia: "Todo Químico Radia Daño" (TQRD).'},
+    {q:'¿Qué nivel de protección incluye el ERA (Equipo de Respiración Autónoma)?',o:['Nivel 0','Nivel 1','Nivel 2','Nivel 3'],a:1,e:'El Nivel 1 = Nivel 0 + Verdugo + ERA. Es decir, a partir del Nivel 1 ya se incluye el equipo de respiración autónoma para proteger las vías respiratorias en ambientes con gases o falta de oxígeno.'},
+    {q:'¿Qué nivel de protección añade el traje antisalpicadura?',o:['Nivel 0','Nivel 1','Nivel 2','Nivel 3'],a:2,e:'El Nivel 2 = Nivel 1 + traje antisalpicadura. Añade protección contra salpicaduras de líquidos peligrosos sobre el traje de intervención básico.'},
+    {q:'¿Cuáles son las 7 reglas de oro de conservación de los EPI?',o:['Lavarlos, guardarlos, revisarlos, repararlos, sustituirlos, registrarlos y archivarlos','No modificarlos, no acortarlos, no quitar reflectantes, no modificar cierres, no usarlos como ropa de trabajo, conocer sus limitaciones y seguir instrucciones del fabricante','Solo lavarlos en seco, no exponerlos al sol, guardarlos cerrados, no prestarlos, etiquetarlos, reportar daños y revisarlos trimestralmente','Ninguna de las opciones anteriores'],a:1,e:'Las 7 reglas de oro son: 1) No modificar EPI, 2) No hacer pantalones cortos, 3) No quitar reflectantes, 4) No modificar cierres/cremalleras, 5) No son ropa de trabajo, 6) Conocer limitaciones, 7) Seguir instrucciones del fabricante.'},
+    {q:'¿Qué documento técnico de AENA regula la limpieza y cuidado de los EPI?',o:['IT SSEI-01','EXA 82','NFPA 1971','Doc. 9137'],a:1,e:'El documento técnico AENA EXA 82 ("Instrucción sobre los equipos de protección individual de intervención del SSEI") regula la limpieza y cuidado de los EPI en los aeropuertos de AENA.'},
+    {q:'¿Qué compone el nivel 0 de protección del bombero?',o:['Solo traje ignífugo y botas','Casco + chaquetón + cubrepantalón + botas + guantes (todo sobre ignífugo ligero)','Nivel 0 = ERA + casco + traje','Ignífugo + casco únicamente'],a:1,e:'Nivel 0 = ignífugo ligero + Casco + Chaquetón ignífugo + Cubrepantalón + Botas de intervención + Guantes. Es la protección básica de intervención sin ERA.'},
+    {q:'¿Cuál es la diferencia entre traje de proximidad y traje de penetración?',o:['No hay diferencia real, son términos equivalentes','El de proximidad protege frente a radiación infrarroja a distancia; el de penetración permite entrar en el fuego','El de proximidad es para nivel 0 y el de penetración para nivel 3','El de penetración tiene mayor nivel de aislamiento térmico pero no refleja calor'],a:1,e:'Traje de proximidad: protege al bombero que trabaja cerca del fuego frente a la radiación infrarroja (superficie aluminizada reflectante). Traje de penetración: permite entrar físicamente en el fuego durante operaciones de rescate extremas.'},
+    {q:'¿Qué característica tiene el traje NBQ de nivel 3 (encapsulado)?',o:['Es igual que el nivel 2 pero con capucha adicional','Protege todo el cuerpo completamente sellado, incluido el ERA, frente a agentes químicos o radiactivos','Es un traje ligero para operaciones en exteriores NBQ','No existe diferencia entre encapsulado y no encapsulado'],a:1,e:'El traje encapsulado de nivel 3 rodea completamente al usuario y al ERA en un sistema hermético que evita cualquier contacto con el agente NBQ (nuclear, biológico o químico). El no encapsulado deja el ERA en el exterior.'},
+    {q:'¿Cuáles son los tres tipos de radiación ionizante que puede enfrentar el bombero?',o:['Alfa, Beta y Gamma','UVA, UVB y UVC','Infrarroja, visible y ultravioleta','Microondas, rayos X y rayos gamma'],a:0,e:'Las tres radiaciones ionizantes son Alfa (α), Beta (β) y Gamma (γ). Las partículas alfa son las de menor penetración (detenidas por la ropa), las gamma son las de mayor penetración y las más peligrosas.'},
+    {q:'¿Qué es el ERA (Equipo de Respiración Autónoma)?',o:['Un radar de emergencia aeronáutico','Un equipo portátil de respiración con botella de aire comprimido para trabajar en atmósferas no respirables','Un sistema de radio para comunicación en emergencias','Un equipo de resucitación cardiopulmonar portátil'],a:1,e:'El ERA es un equipo portátil que suministra aire comprimido desde una botella, permitiendo al bombero respirar en atmósferas con gases tóxicos, deficientes en oxígeno o llenas de humo.'},
+    {q:'¿Qué nivel de EPI se usa en incendios con presencia de sustancias químicas desconocidas?',o:['Nivel 0','Nivel 1','Nivel 2','Nivel 3 NBQ'],a:3,e:'Ante sustancias químicas desconocidas, siempre se actúa con el nivel máximo (Nivel 3 NBQ), ya que es el único que garantiza protección total frente a cualquier agente químico hasta su identificación.'},
+    {q:'¿Qué calzado forma parte del "ignífugo ligero" (EPI de parque)?',o:['Bota de intervención con puntera de acero','Bota de agua','Zapatos de seguridad','Botas de jungla'],a:2,e:'El ignífugo ligero (EPI de parque o base) se compone de cazadora + pantalón ignífugo + polo/camiseta 100% algodón o ignífugo + calcetines + zapatos de seguridad. Las botas de intervención son ya del Nivel 0.'},
+    {q:'¿Cuál de las siguientes NO es una modificación prohibida de los EPI?',o:['Acortar los pantalones para mayor comodidad','Quitar los elementos reflectantes si están deteriorados','Añadir un bolsillo adicional cosido','Lavar el EPI según las instrucciones del fabricante'],a:3,e:'Lavar el EPI correctamente según las instrucciones del fabricante es OBLIGATORIO y deseable. Todas las demás opciones son modificaciones prohibidas que reducen la protección del equipo.'},
+    {q:'¿Qué debe hacer el bombero si detecta que su EPI tiene limitaciones para una intervención concreta?',o:['Continuar de todos modos si hay una emergencia real','Conocer sus limitaciones y no sobreexponerse; solicitar los medios adecuados','Improvisar medidas adicionales con materiales disponibles','Solo reportarlo al final del turno'],a:1,e:'La regla 6 de las 7 reglas de oro establece que el bombero debe conocer las limitaciones de sus EPI y no sobreexponerse a riesgos para los que no está protegido. La seguridad personal es prioritaria.'},
+    {q:'¿Cuál es el criterio principal para elegir el EPI adecuado en una intervención?',o:['Siempre usar el nivel máximo disponible','Solo el riesgo identificado','El riesgo identificado + confort + posibilidad de movimiento + protección de la parte amenazada','El nivel más rápido de ponerse'],a:2,e:'El criterio de elección del EPI no es solo el riesgo: también debe ser cómodo, permitir el movimiento necesario y proteger específicamente la parte del cuerpo amenazada en esa intervención concreta.'},
+    {q:'¿Qué nivel de protección tiene el "verdugo" como elemento aislado?',o:['Forma parte del nivel 0','Está incluido en el nivel 1 junto al ERA','Es un accesorio del nivel 2','Es exclusivo del nivel 3 NBQ'],a:1,e:'El verdugo (capucha de protección que cubre cuello y cabeza bajo el casco) se añade en el Nivel 1, junto con el ERA. Nivel 1 = Nivel 0 + Verdugo + ERA.'},
+    {q:'¿Con qué mnemotecnia se recuerdan las tres categorías de EPI?',o:['"ABCDE" — Avanzado, Básico, Común, Difícil, Extremo','"MeMo" — Menor, Medio, Mortal','"TRIO" — Trabajo, Riesgo, Intervención, Operativo','"PQS" — Pequeño, Quitado, Sustituido'],a:1,e:'La mnemotecnia "MeMo" ayuda a recordar las tres categorías: Cat. I = riesgos Menores, Cat. II = riesgos Medios, Cat. III = riesgos Mortales o irreversibles.'},
+    {q:'¿Qué norma europea regula los EPI de alta visibilidad usados por el SSEI?',o:['EN 469 (trajes de intervención)','EN ISO 20471 (alta visibilidad)','EN 137 (ERA)','EN 659 (guantes)'],a:1,e:'La norma EN ISO 20471 regula los EPI de alta visibilidad. Para los bomberos, la EN 469 regula los trajes de intervención, la EN 137 los ERA y la EN 659 los guantes de bombero.'},
+  ]
+},
+{
+  id:'T5',name:'Familiarización con Aeronaves',icon:'✈️',
+  preguntas:[
+    {q:'¿Cómo se denomina el lado izquierdo de una aeronave mirando desde la cola hacia el morro?',o:['Estribor','Babor','Popa','Proa'],a:1,e:'Babor = lado izquierdo de la aeronave (cuando se mira desde la cola hacia el morro). Estribor = lado derecho. Se numeran las puertas: las de babor con números impares (1L, 2L…) y las de estribor con pares (1R, 2R…) — o viceversa según el manual AENA.'},
+    {q:'¿Cómo se numeran los motores en un avión de cuatro motores como el Boeing 747?',o:['De derecha a izquierda empezando por el fuselaje: 1,2,3,4','De izquierda a derecha (de babor a estribor): 1,2,3,4','Del más potente al menos potente','Por orden de instalación en el avión'],a:1,e:'Los motores se numeran de izquierda a derecha (de babor a estribor): motor 1 (babor exterior), motor 2 (babor interior), motor 3 (estribor interior), motor 4 (estribor exterior) en un cuatrimotor.'},
+    {q:'¿Qué es la APU en una aeronave?',o:['Auxiliary Power Unit: unidad de potencia auxiliar que suministra energía eléctrica e inicio de motores en tierra','Aircraft Protective Unit: sistema de protección contra incendios','Altitude Pressure Unit: sensor de altitud y presión','Advanced Propulsion Unit: motor de empuje auxiliar'],a:0,e:'La APU (Auxiliary Power Unit) es una pequeña turbina que proporciona energía eléctrica y aire comprimido (para arrancar los motores principales y climatizar) cuando el avión está en tierra sin conexión a la red aeroportuaria.'},
+    {q:'¿Dónde se ubica generalmente la APU en los aviones comerciales?',o:['En el morro del avión, junto al radar','Bajo el ala derecha en una góndola especial','En la cola del avión (sección de cola/cola cónica)','Sobre el fuselaje entre las alas'],a:2,e:'La APU se sitúa típicamente en la sección de cola del avión (tail cone), con una toma de aire y una chimenea de escape en el extremo trasero del fuselaje. Es un riesgo de incendio importante en tierra.'},
+    {q:'¿Cuál es la diferencia entre un avión "narrow body" y un "wide body"?',o:['El narrow body tiene dos pasillos y el wide body uno','El narrow body tiene un pasillo central y el wide body tiene dos o más pasillos','Son términos equivalentes que dependen del fabricante','El narrow body supera los 200 pasajeros y el wide body no'],a:1,e:'Narrow body (fuselaje estrecho): UN pasillo central, típicamente para rutas de corto y medio alcance (B737, A320). Wide body (fuselaje ancho): DOS o más pasillos, para rutas de largo alcance y mayor capacidad (B777, A380).'},
+    {q:'¿Qué significa que una puerta de aeronave está "armada"?',o:['Que está cerrada con llave de seguridad','Que la rampa de evacuación (tobogán) está preparada para desplegarse automáticamente al abrir la puerta','Que tiene un sistema antiintrusión activo','Que solo puede abrirla el personal de cabina'],a:1,e:'Una puerta "armada" significa que el tobogán de evacuación está conectado y preparado. Si se abre en vuelo o por accidente, la rampa se despliega automáticamente. El bombero debe comprobar si hay presión antes de abrir.'},
+    {q:'¿Qué riesgos específicos presentan las aeronaves fabricadas con materiales compuestos (composites)?',o:['Ningún riesgo adicional sobre las metálicas','Generan gases tóxicos al arder, las fibras se fragmentan en partículas respirables y pueden confundir al scanner de calor','Son más resistentes al fuego que las metálicas','Solo presentan riesgo eléctrico por conducción'],a:1,e:'Los composites (fibra de carbono, kevlar, fibra de vidrio) cuando arden: generan gases tóxicos, las fibras se fragmentan en partículas ultrafinas respirables (cancerígenas) y pueden interferir con detectores de calor.'},
+    {q:'¿Cuál es el riesgo específico del tren de aterrizaje sobrecalentado tras un aterrizaje de emergencia?',o:['Riesgo de deflación de los neumáticos únicamente','Los frenos pueden alcanzar temperaturas superiores a 500°C con riesgo de explosión y proyección de fragmentos','Riesgo de pérdida de fluido hidráulico únicamente','No hay riesgo adicional una vez que el avión ha parado'],a:1,e:'Los frenos de carbono pueden alcanzar temperaturas de 500-700°C. Existe riesgo de explosión del conjunto rueda-freno (fusing plug) y proyección de fragmentos. El SSEI debe mantener distancia de seguridad lateral.'},
+    {q:'¿Dónde está ubicado el combustible en la mayoría de los aviones comerciales?',o:['En los compartimentos de carga bajo el fuselaje','En los depósitos situados en las alas y en algunos casos en el estabilizador horizontal','En un depósito central en el fuselaje únicamente','En góndolas externas bajo los motores'],a:1,e:'El combustible de los aviones comerciales se almacena principalmente en los depósitos integrales de las alas. En algunos modelos (B747, A380) también hay depósito en el estabilizador horizontal de cola.'},
+    {q:'¿Qué tipo de combustible usan la mayoría de los aviones comerciales?',o:['AVGAS 100LL','JET A-1','JET B','AVTUR'],a:1,e:'El JET A-1 (queroseno) es el combustible estándar de los aviones comerciales actuales. AVGAS 100LL es para aviación general y pequeños pistones. JET B es de menor punto de inflamación y se usa en climas fríos extremos.'},
+    {q:'¿Cómo se identifican visualmente las puertas de la aeronave para el SSEI?',o:['Solo por su posición en el fuselaje','Por las marcas de la aerolínea y el número de pasajeros','Por letreros normalizados con el número de puerta, tipo (pasajeros/tripulación/carga) y lado (L/R)','No hay identificación visual normalizada'],a:2,e:'Las puertas están identificadas con señalización normalizada que indica: número de puerta, si es de pasajeros, tripulación o cargo, y el lado (L=Left/Babor, R=Right/Estribor), facilitando la localización por el SSEI.'},
+    {q:'¿Qué es la zona "FOD" en un aeropuerto?',o:['Zona de operaciones de fumigación de aeronaves','Foreign Object Debris/Damage: objetos o desechos extraños que pueden dañar aeronaves o motores','Zona de descarga de combustible operacional','Área de despacho de vuelos de corta distancia'],a:1,e:'FOD (Foreign Object Debris/Damage): cualquier objeto extraño en zonas de movimiento aeroportuario (herramientas, fragmentos, basura) que puede ser aspirado por motores o dañar estructuras. La prevención de FOD es responsabilidad de todo el personal.'},
+    {q:'¿Qué es el "hold short point" en una pista?',o:['El umbral de pista desde el que despegan los aviones','El punto hasta el que un vehículo o avión puede avanzar sin autorización de la Torre de Control','La zona de frenado de emergencia al final de pista','El punto de parada de tren de aterrizaje en aterrizajes cortos'],a:1,e:'El hold short point (punto de espera) es la línea hasta la cual un vehículo o aeronave puede avanzar sin autorización expresa de la Torre de Control. Cruzarla sin autorización puede provocar incidentes graves (runway incursion).'},
+    {q:'¿Cuál de estas afirmaciones sobre las bodegas es CORRECTA?',o:['Todas las bodegas admiten carga sin limitación de materiales','Bodega clase A: el tripulante puede ver cualquier punto desde una posición en el compartimento','Bodega clase C no tiene detección automática de incendios','Bodega clase D es la más peligrosa para el transporte de MMPP'],a:1,e:'Bodega Clase A: el fuego puede ser detectado por el tripulante y combatido con extintor de mano desde posición en el compartimento. Las clases B, C, D y E tienen distintos niveles de detección, extinción y accesibilidad.'},
+    {q:'¿Qué precaución debe tomar el SSEI al acercarse a una zona con oxígeno líquido a bordo (LOX)?',o:['No se necesita precaución especial si hay traje ignífugo','Mantener alejados todos los combustibles e hidrocarburos; el O₂ acelera violentamente cualquier combustión','Solo alejar fuentes de ignición eléctricas','El LOX es inerte a temperatura ambiente'],a:1,e:'El oxígeno líquido (LOX) almacenado en aeronaves militares o en sistemas médicos es un oxidante muy potente. Cualquier hidrocarburo (aceite, grasa, combustible) en contacto con LOX puede inflamarse espontáneamente o explotar.'},
+    {q:'¿Qué procedimiento sigue el SSEI antes de entrar en un avión en llamas para el rescate?',o:['Entrar directamente lo antes posible sin demora','Crear una cortina protectora de espuma/niebla, verificar la estabilidad del avión, acceder por la vía más segura con ERA y nivel 1 mínimo','Esperar a que el incendio se extinga completamente','Acceder solo por la puerta principal del avión'],a:1,e:'Antes de entrar al avión, el SSEI aplica espuma/agua pulverizada para crear una cortina de protección alrededor de la zona de acceso, verifica que el avión está estabilizado (gear down) y accede con ERA y nivel de protección adecuado.'},
+    {q:'¿Qué es el "ditching" en aviación?',o:['El aterrizaje de emergencia en pistas cortas','El amerizaje forzoso de un avión en el agua','El procedimiento de descarga de combustible en vuelo','El desembarco de emergencia en tierra sin tren de aterrizaje'],a:1,e:'Ditching: amerizaje de emergencia controlado de un avión en el agua. El SSEI puede ser requerido para coordinar operaciones de rescate en caso de ditching en zonas costeras próximas al aeropuerto.'},
+    {q:'¿Cuál es el riesgo eléctrico específico al intervenir en una aeronave moderna?',o:['No existe riesgo eléctrico en aeronaves','Los sistemas eléctricos trabajan a 28 V CC y 115 V CA y pueden estar energizados incluso con motores parados (APU o GPU)','El riesgo solo existe cuando los motores están en marcha','Las aeronaves modernas tienen sistemas de seguridad que desconectan todo al parar'],a:1,e:'Las aeronaves modernas trabajan a 28 V CC y 115/200 V CA (trifásico). Los sistemas pueden estar energizados con APU o GPU (Ground Power Unit) incluso sin motores. El bombero debe identificar los paneles de corte de energía en el cockpit.'},
+    {q:'¿Qué es el "overwing exit" (salida sobre el ala)?',o:['Una puerta de carga especial en la parte superior del ala','Una salida de emergencia ubicada sobre el ala, sin rampa de evacuación, para uso en tierra','El acceso de mantenimiento a los depósitos de combustible del ala','Una salida reservada exclusivamente para tripulantes técnicos'],a:1,e:'La salida sobre el ala (overwing exit) es una salida de emergencia ubicada en el fuselaje sobre el ala, sin rampa desplegable. En evacuación, los pasajeros saltan al ala y deslizan por ella. El SSEI puede facilitar la evacuación desde esa zona.'},
+  ]
+},
+{
+  id:'T6',name:'Equipos de Excarcelación y Rescate',icon:'⚙️',
+  preguntas:[
+    {q:'¿Cuál es el principio de Pascal aplicado a las herramientas hidráulicas?',o:['La fuerza aplicada a un fluido se transmite solo en la dirección de aplicación','El incremento de presión en un fluido incompresible se transmite con el mismo valor a todas las partes del recipiente','La presión disminuye con la distancia del punto de aplicación','Los fluidos compresibles transmiten mejor la presión'],a:1,e:'El principio de Pascal establece que cualquier incremento de presión aplicado a un fluido incompresible confinado se transmite con el mismo valor a todos los puntos del fluido y a las paredes del recipiente.'},
+    {q:'¿Cuál es la fórmula básica del principio de Pascal para calcular la fuerza?',o:['F = P / S','F = P × S','F = S / P','P = F × S'],a:1,e:'F = P × S, donde F es la fuerza (en kg o Newton), P es la presión (en kg/cm² o bar) y S es la superficie (en cm²). Con 10 Newton = 1 kg de fuerza.'},
+    {q:'¿Cuál es el ángulo de inclinación correcto para apoyar una escalera de mano?',o:['45° a 60°','60° a 70°','70,5° a 75,5°','80° a 85°'],a:2,e:'La escalera de mano debe apoyarse con una inclinación de 70,5° a 75,5° respecto a la horizontal. Regla práctica: la distancia al apoyo inferior = 1/4 de la longitud de la escalera.'},
+    {q:'¿Cuál es la carga máxima admisible para una escalera de mano según la normativa?',o:['100 kg','125 kg','150 kg','200 kg'],a:2,e:'La carga máxima admisible para una escalera de mano normalizada es de 150 kg, incluyendo el peso del trabajador y las herramientas que porta.'},
+    {q:'¿Qué ventaja tiene el aluminio para las escaleras usadas en bomberos?',o:['Es más resistente al calor que el acero','Es ligero, incombustible, inoxidable y de larga duración','No conduce la electricidad','Es más barato que el acero'],a:1,e:'El aluminio es: ligero (facilita el transporte y manejo), incombustible, inoxidable (no se oxida) y de larga duración. Sus desventajas: buena conductividad térmica y eléctrica (peligro en presencia de calor/tensión) y sensible a golpes.'},
+    {q:'¿A qué distancia mínima de líneas de alta tensión debe mantenerse una escalera de aluminio?',o:['2 m','3 m','5 m','10 m'],a:2,e:'La distancia mínima de seguridad de una escalera de aluminio respecto a líneas de alta tensión es de 5 metros, dada la buena conductividad eléctrica del aluminio.'},
+    {q:'¿Qué es la "Regla 75-2-15" aplicada a los cojines neumáticos?',o:['75% de carga máxima, 2 cojines máximo, 15 cm de alzada','Al menos 75% de superficie bajo carga, NUNCA más de 2 cojines apilados, vida útil 15-18 años','75 bar de presión, 2 válvulas, 15 segundos de inflado máximo','Ninguna de las anteriores'],a:1,e:'Regla 75-2-15: mínimo el 75% de la superficie del cojín debe estar en contacto con la carga, NUNCA apilar más de 2 cojines, vida útil de 15-18 años. El cojín más grande siempre va abajo.'},
+    {q:'¿A qué presión trabajan los cojines neumáticos de alta presión?',o:['0,5 a 2 bar','2 a 5 bar','8 a 12 bar','15 a 20 bar'],a:2,e:'Los cojines neumáticos de alta presión trabajan entre 8 y 12 bar. Los cojines de baja presión trabajan a 0,5 bar y permiten mayor superficie de apoyo, siendo ideales para cargas más delicadas.'},
+    {q:'¿Qué es el "dispositivo hombre muerto" en las herramientas hidráulicas?',o:['Un seguro de transporte que bloquea la herramienta','Sistema por el que al soltar el mando de control, la herramienta se detiene automáticamente','Una válvula de alivio de presión máxima','Un indicador de presión con alarma de sobrecarga'],a:1,e:'El dispositivo de hombre muerto (dead man) garantiza que si el operador suelta el mando de control (por accidente, desmayo, etc.), la herramienta se detiene automáticamente, evitando daños no controlados.'},
+    {q:'¿Cuánto se reduce la fuerza de corte si la herramienta de corte trabaja a 5 cm de la punta?',o:['10%','20%','30%','50%'],a:2,e:'Si la herramienta de corte trabaja a 5 cm de la punta (en lugar de en la zona óptima), pierde aproximadamente el 30% de su fuerza de corte. Siempre hay que cortar lo más cerca posible de la bisagra.'},
+    {q:'¿Qué tipo de bomba hidráulica permite trabajar a dos presiones diferentes (350-700 bar)?',o:['Bomba manual de un solo pistón','Bomba múltiple (con dos etapas de presión)','Bomba de diafragma ligera','Bomba de engranajes de alta velocidad'],a:1,e:'La bomba múltiple o de dos etapas permite trabajar a dos presiones diferentes (aproximadamente 350 y 700 bar), seleccionando la adecuada según la herramienta y la resistencia del material a cortar o separar.'},
+    {q:'¿Cuál es la posición de almacenamiento seguro del separador hidráulico?',o:['Completamente cerrado (brazos juntos)','Completamente abierto (brazos extendidos)','A mitad de carrera','No importa la posición de almacenamiento'],a:1,e:'El separador hidráulico debe almacenarse en posición ABIERTO (brazos completamente extendidos). Mnemotecnia "AEsuper": Separador=Abierto, Cilindros=Extendido, Cortadores=Superpuesto.'},
+    {q:'¿Cuál es la posición de almacenamiento de los cortadores hidráulicos?',o:['Puntas completamente cerradas','Puntas ligeramente superpuestas','Puntas abiertas al máximo','Bloqueados con seguro mecánico'],a:1,e:'Los cortadores se almacenan con las puntas ligeramente SUPERPUESTAS (una sobre la otra), para proteger el filo y verificar la alineación. Mnemotecnia "AEsuper".'},
+    {q:'¿Cuál es la ventaja del sistema de mangueras CORE frente al sistema tradicional de gemelas?',o:['Mayor presión de trabajo','Una manguera dentro de la otra elimina el riesgo de confusión y reduce el volumen','Mayor caudal de fluido','El sistema CORE no requiere mantenimiento'],a:1,e:'El sistema CORE (o Core Line) dispone una manguera dentro de la otra: la interior lleva fluido de presión y la exterior lo retorna. Reduce el riesgo de confundir las mangueras y disminuye el volumen y el enredo.'},
+    {q:'¿Qué debe hacerse con los equipos hidráulicos tras cada uso?',o:['Solo limpiarlos externamente','Inspeccionar equipos y mangueras, limpiar herramientas, verificar presión del sistema y almacenar correctamente','Solo comprobar que no tienen fugas','Nada especial, solo devolverlos al almacén'],a:1,e:'Tras cada uso, el mantenimiento incluye: inspección de equipos y mangueras (fugas, daños), limpieza de herramientas, verificación del nivel y presión del fluido, y almacenamiento en posición correcta (AEsuper).'},
+    {q:'¿Qué herramienta manual es especialmente útil para abrir puertas de vehículos en rescate?',o:['Bichero','Hacha tradicional','Herramienta Halligan','Escoplo neumático'],a:2,e:'La herramienta Halligan (o Halligan bar) es una barra multiusos con un gancho, un pico y una palanca, especialmente eficaz para abrir puertas, forzar accesos y realizar apalancamientos en rescates de vehículos.'},
+    {q:'¿Para qué se usan los puntales de estabilización en un rescate?',o:['Para cortar estructuras metálicas','Para fijar y estabilizar el vehículo accidentado antes de proceder al rescate','Para inflar los cojines neumáticos','Para crear iluminación en la zona de trabajo'],a:1,e:'Los puntales de estabilización (struts) se colocan debajo del vehículo y alrededor de él para evitar movimientos no deseados durante la excarcelación, protegiendo tanto al atrapado como al equipo de rescate.'},
+    {q:'¿Cuántos escalones mínimo deben quedar libres sobre el punto de apoyo superior de la escalera?',o:['2 escalones','3 escalones','4 escalones','6 escalones'],a:2,e:'Deben quedar al menos 4 escalones libres por encima del punto de apoyo superior, para que el trabajador pueda apoyarse con ambas manos al llegar a lo alto de la escalera con seguridad.'},
+    {q:'¿Qué EPIs son mínimos obligatorios para trabajar con herramientas hidráulicas de rescate?',o:['Solo guantes','Casco + guantes + botas de seguridad','ERA completo + traje NBQ','Nivel 1 completo con ERA en todo rescate'],a:1,e:'Para el trabajo con herramientas hidráulicas de rescate, el mínimo exigible son casco, guantes y botas de seguridad. En función de los riesgos adicionales (fuego, gases…) se escala al nivel de EPI adecuado.'},
+  ]
+},
+{
+  id:'T7',name:'Aeropuerto — Infraestructura y Zonas',icon:'🛫',
+  preguntas:[
+    {q:'¿Cuál es la diferencia entre el "área de maniobras" y la "plataforma"?',o:['Son sinónimos en la normativa OACI','El área de maniobras incluye pistas y calles de rodaje EXCLUYENDO la plataforma; la plataforma es donde estacionan los aviones','La plataforma incluye las pistas; el área de maniobras solo las calles de rodaje','El área de maniobras es de uso exclusivo militar'],a:1,e:'Área de maniobras: zona de rodaje, despegue y aterrizaje EXCLUYENDO la plataforma. Plataforma: zona de estacionamiento, abordaje, embarque, carga/descarga y mantenimiento de aeronaves. Juntas forman el "área de movimiento".'},
+    {q:'¿Qué es el ARP (Airport Reference Point)?',o:['El punto de inicio de la pista principal','El punto geográfico que designa y representa el aeródromo, en su centro geométrico original','El umbral de la pista con mayor longitud','El punto de control de tráfico aéreo en la Torre'],a:1,e:'El ARP (Punto de Referencia de Aeródromo) es el punto geográfico oficial que designa al aeródromo. Se sitúa en el centro geométrico original del aeródromo y es permanente, aunque cambie la configuración del aeropuerto.'},
+    {q:'¿Qué tres factores principales determinan la longitud necesaria de una pista?',o:['Velocidad del viento, pendiente y capacidad de la aeronave','Elevación del aeropuerto, temperatura de la zona y pendiente de la pista','Tipo de pavimento, anchura y orientación','Capacidad de pasajeros, autonomía del avión y peso máximo'],a:1,e:'Los factores que determinan la longitud de pista son Elevación + Temperatura + Pendiente (mnemotecnia "ETP"). A mayor elevación, temperatura o pendiente adversa, mayor longitud de pista se necesita.'},
+    {q:'¿Cómo se designa una pista según su orientación magnética?',o:['Con letras N, S, E, O según los puntos cardinales','Con dos dígitos que representan la orientación en decenas de grados magnéticos (01-36)','Con el nombre del viento dominante','Con un código alfanumérico del aeropuerto'],a:1,e:'Las pistas se designan con dos dígitos que representan el rumbo magnético redondeado a la decena más próxima: pista 27 = orientación 270° magnéticos (W). La pista opuesta siempre suma 18 (pista 09-27).'},
+    {q:'¿Qué es el ILS (Instrument Landing System)?',o:['Sistema de iluminación de pista para aterrizajes nocturnos','Sistema de aterrizaje por instrumentos que guía al piloto en aproximación final mediante señales de radiofrecuencia','Sistema de comunicaciones de emergencia del aeropuerto','Radar de vigilancia de la zona terminal'],a:1,e:'El ILS es el sistema de aterrizaje por instrumentos estándar. Consta de dos señales de radio: el localizador (alineación lateral) y la senda de planeo (ángulo de descenso). Permite aterrizajes con visibilidad muy reducida.'},
+    {q:'¿Qué significa la categoría OACI I, II o III de un aeropuerto respecto al ILS?',o:['Nivel de seguridad del cercado perimetral','Nivel de visibilidad mínima con la que puede operar el ILS para aterrizajes','Capacidad máxima de pasajeros por hora','Número de pistas operativas'],a:1,e:'Las categorías ILS (I, II, III) indican el nivel de visibilidad mínima con el que puede operar el sistema: Cat. I (RVR ≥ 550 m), Cat. II (RVR ≥ 300 m), Cat. IIIa/b/c (RVR desde 200 m hasta 0 m con sistemas automáticos).'},
+    {q:'¿Qué es el "Hold Short Point" o punto de espera en pista?',o:['El punto desde el que despega la aeronave','La línea que no puede cruzarse sin autorización de la Torre de Control','El centro geométrico de la intersección de calles de rodaje','El punto de verificación de frenos previo al despegue'],a:1,e:'El punto de espera (hold short point) es la línea que delimita el área donde un vehículo o aeronave debe detenerse hasta recibir autorización expresa de la Torre de Control para acceder al área de maniobras.'},
+    {q:'¿Cuántos metros de franjas laterales (shoulder) se requieren a cada lado de una pista de código 4?',o:['Ninguna, no es obligatorio','7,5 metros','15 metros','30 metros'],a:2,e:'Las pistas de código 4 (aeropuertos de mayor categoría, aeronaves más grandes) requieren franjas de pavimento o preparadas de 15 metros a cada lado de la pista, para proteger las aeronaves de posibles salidas de pista.'},
+    {q:'¿Qué función tienen las calles de rodaje de salida rápida (rapid exit taxiways)?',o:['Permitir el despegue sin ocupar la pista principal','Permitir a las aeronaves salir de la pista a mayor velocidad después del aterrizaje, liberándola más rápido','Facilitar el acceso del SSEI a la pista en emergencias','Conectar la terminal con los hangares de mantenimiento'],a:1,e:'Las calles de salida rápida (rapid exit taxiways) permiten que el avión abandone la pista a una velocidad mayor (aprox. 50-60 kt) que las salidas convencionales, liberando la pista para la siguiente aeronave más rápidamente.'},
+    {q:'¿Qué es el "umbral de pista" (threshold)?',o:['El punto de inicio de la franja de frenado','El comienzo utilizable de la pista para el aterrizaje, marcado con líneas blancas transversales','El extremo de parada al final de pista','El punto de cruce entre la pista y la calle de rodaje principal'],a:1,e:'El umbral (threshold) es el comienzo de la parte utilizable de la pista para el aterrizaje. Se señaliza con líneas transversales blancas. Si el umbral está desplazado del inicio de la pista, la zona anterior solo sirve para el rodaje.'},
+    {q:'¿Qué zona del aeropuerto puede usar el SSEI sin autorización de la Torre de Control?',o:['Toda el área de movimiento','Solo el área de maniobras con escolta','La plataforma y otras zonas fuera del área de maniobras','Solo los caminos de servicio perimetrales'],a:2,e:'El SSEI puede moverse por la plataforma y otras zonas del lado aire sin autorización de la Torre. Para acceder al área de maniobras (pistas y calles de rodaje), siempre se requiere autorización expresa de la Torre de Control.'},
+    {q:'¿Qué es un "NOTAM"?',o:['Nota sobre materiales peligrosos transportados','Notice to Airmen: aviso de información aeronáutica relevante para la seguridad de vuelo','Sistema de notificación de accidentes en pista','Manual de operaciones de tierra'],a:1,e:'NOTAM (Notice to Airmen) es un aviso distribuido a los pilotos y personal operacional con información relevante (cierres de pista, fallos de ILS, restricciones temporales, obras…) que puede afectar la seguridad de las operaciones.'},
+    {q:'¿Qué es la "zona de parada" (stopway) al final de una pista?',o:['La zona de vegetación al final de pista para reducir velocidad','Área pavimentada al final de la pista que puede soportar el peso del avión y sirve como área de frenado en caso de aborto de despegue','La última calle de rodaje de salida','El área de giro al final de pista para el rodaje de retorno'],a:1,e:'El stopway es una zona pavimentada al final de la pista, diseñada para soportar el peso del avión sin causar daños estructurales, que sirve como zona adicional de frenado en caso de abortar el despegue.'},
+    {q:'¿Cómo se identifica el acceso del SSEI a zonas restringidas del aeropuerto durante una emergencia?',o:['No se necesita identificación en emergencias','El SSEI activa las luces de emergencia y la Torre da acceso automático','Mediante coordinación con la Torre de Control, que autoriza y guía al SSEI por las frecuencias establecidas','Mediante llave física de emergencia en todos los accesos'],a:2,e:'En emergencias, el SSEI coordina con la Torre de Control por las frecuencias de emergencia establecidas. La Torre autoriza y en caso necesario guía al SSEI por el área de maniobras. La coordinación previa (simulacros, planes de emergencia) es fundamental.'},
+    {q:'¿Qué es el "Plan de Emergencia de Aeródromo" (PEA)?',o:['Manual de mantenimiento de las instalaciones del aeropuerto','Documento que establece los procedimientos de actuación coordinada ante emergencias en el aeropuerto','Registro de todos los incidentes ocurridos en el aeropuerto','Plan de evacuación de la terminal de pasajeros'],a:1,e:'El Plan de Emergencia de Aeródromo (PEA) establece los procedimientos de actuación coordinada entre todos los servicios (SSEI, sanitarios, seguridad, torre de control, compañías) ante cualquier tipo de emergencia en el aeropuerto.'},
+    {q:'¿Cuál es la función del mapa cuadriculado del aeropuerto para el SSEI?',o:['Servir de plano general para turistas y visitantes','Identificar rápidamente cualquier zona del aeropuerto mediante coordenadas alfanuméricas para guiar al SSEI al punto de emergencia','Registrar los movimientos de las aeronaves en tierra','Controlar la posición de los vehículos de tierra'],a:1,e:'El mapa cuadriculado divide el área aeroportuaria en cuadrículas identificadas con coordenadas alfanuméricas. Permite localizar con precisión cualquier punto del aeropuerto y comunicarlo al SSEI de forma rápida y unívoca durante la emergencia.'},
+    {q:'¿Qué instalación aeroportuaria tiene especial importancia para el abastecimiento del SSEI en caso de incendio prolongado?',o:['Los talleres de mantenimiento','La red de hidrantes de incendio y los depósitos de agua y espumógeno del SSEI','La torre de control','Los hangares de aerolíneas'],a:1,e:'La red de hidrantes contra incendios y los depósitos de agua y espumógeno del SSEI son instalaciones críticas para garantizar el suministro en intervenciones prolongadas. Su mantenimiento y disponibilidad son responsabilidad del servicio.'},
+    {q:'¿Cuál es la velocidad máxima de circulación de los vehículos de tierra en plataforma?',o:['50 km/h','40 km/h','25 km/h','15 km/h'],a:2,e:'La velocidad máxima de circulación de los vehículos de tierra en la plataforma es generalmente de 25 km/h (puede variar según reglamentación del aeropuerto), reduciéndose a 10 km/h en zonas de trabajo con aeronaves.'},
+    {q:'¿Qué significa "LDA" respecto a la pista?',o:['Longitud Disponible para el Aterrizaje (Landing Distance Available)','Local Defense Area: zona de defensa local del aeropuerto','Línea de Delimitación de Acceso al aeropuerto','Límite de Desaceleración Autorizada'],a:0,e:'LDA (Landing Distance Available): distancia de pista disponible para el aterrizaje. Es uno de los cuatro parámetros declarados de pista (junto con TORA, TODA y ASDA) que se publicitan en el AIP para cada pista.'},
+  ]
+},
+{
+  id:'T8',name:'Comunicaciones Aeronáuticas',icon:'📡',
+  preguntas:[
+    {q:'¿Cómo se transmite el número "2500" en comunicaciones aeronáuticas?',o:['DOS MIL QUINIENTOS','DOS CINCO CERO CERO','VEINTICINCO CERO CERO','DOS-CINCO-CERO-CERO'],a:1,e:'Los números en comunicaciones aeronáuticas se transmiten dígito a dígito: 2-5-0-0 = "DOS CINCO CERO CERO". Excepción: altitudes/niveles de vuelo y frecuencias que tienen pronunciación específica.'},
+    {q:'¿Cuál es la letra del alfabeto OACI para la letra "M"?',o:['Manila','Mike','Marko','Metro'],a:1,e:'En el alfabeto fonético de la OACI (NATO/ICAO): M = "MIKE". Este alfabeto garantiza que cada letra se entienda sin ambigüedad por radio incluyendo interferencias.'},
+    {q:'¿Cómo se pronuncia la letra "K" en el alfabeto fonético OACI?',o:['Kilo','Kapa','Kimono','Klaxon'],a:0,e:'K = "KILO" en el alfabeto OACI. El alfabeto completo más importante para bomberos: A=Alpha, B=Bravo, C=Charlie, D=Delta, E=Echo, F=Foxtrot, G=Golf, H=Hotel, I=India, J=Juliet, K=Kilo.'},
+    {q:'¿Qué señal de socorro se usa en comunicaciones aeronáuticas?',o:['SOS','PAN PAN','MAYDAY','SECURITE'],a:2,e:'MAYDAY (del francés "m\'aidez" = ayúdame) es la señal de socorro en comunicaciones aeronáuticas. Se repite tres veces: "MAYDAY MAYDAY MAYDAY". Indica peligro grave e inminente con riesgo para la vida.'},
+    {q:'¿Cuándo se usa la señal "PAN PAN" en comunicaciones?',o:['En situación de peligro grave e inminente','En situación de urgencia que requiere asistencia pero sin peligro inmediato para la vida','Para comunicar información meteorológica urgente','Para indicar que la radio tiene interferencias'],a:1,e:'PAN PAN (del francés "panne" = avería) indica urgencia: situación que requiere asistencia pero sin peligro inmediato para la vida. Menos grave que MAYDAY. Se repite también tres veces.'},
+    {q:'¿Cuál es la velocidad máxima de transmisión oral recomendada en radio aeronáutica?',o:['50 palabras por minuto','75 palabras por minuto','100 palabras por minuto','150 palabras por minuto'],a:2,e:'La velocidad máxima recomendada de transmisión oral es 100 palabras por minuto. Hablar más rápido dificulta la comprensión, especialmente en condiciones de radio con interferencias.'},
+    {q:'¿Qué debe hacerse con el PTT cuántos segundos antes de empezar a hablar?',o:['Se pulsa y se habla inmediatamente','1 segundo antes de hablar y se suelta 1 segundo después de terminar','2 segundos antes y 2 segundos después','No hay norma, depende del equipo'],a:1,e:'Para garantizar que se captura el inicio del mensaje: pulsar PTT 1 segundo ANTES de hablar y soltarlo 1 segundo DESPUÉS de terminar. Esto evita que se corten las primeras y últimas palabras.'},
+    {q:'¿Qué ocurre si la legibilidad de la radio es inferior a 4 antes de entrar al área de maniobras?',o:['Se puede entrar con precaución','Se debe notificar y NO entrar al área de maniobras hasta resolver el fallo','Se entra y se comunica el problema por radio','La Torre de Control lo autorizará de todos modos'],a:1,e:'Con legibilidad inferior a 4 ("legible con dificultad" o menos), NO se debe entrar al área de maniobras. El SSEI debe detenerse y notificar a la unidad correspondiente para resolver el fallo de comunicaciones.'},
+    {q:'¿Qué es la "cabina estéril de vehículo"?',o:['Un vehículo con cabina hermética para operaciones NBQ','La norma de no hablar de temas no operacionales ni usar el teléfono durante la conducción en área de maniobras','El habitáculo del conductor aislado del compartimento de la tripulación','Un vehículo sin comunicaciones de radio activas'],a:1,e:'Cabina estéril: norma por la que durante las operaciones en el área de maniobras SOLO se pueden tratar temas operacionales, eliminando conversaciones irrelevantes y el uso de teléfono, para maximizar la concentración y seguridad.'},
+    {q:'¿Cuál es la banda de frecuencias VHF de aviación comercial?',o:['108 a 117,975 MHz','117,975 a 136 MHz','136 a 143 MHz (militar)','30 a 88 MHz (FM)'],a:1,e:'La aviación comercial usa la banda VHF de 117,975 a 136 MHz (modulación en amplitud AM). De 108 a 117,975 MHz son las frecuencias de radionavegación (ILS, VOR). La aviación militar usa 136-143 MHz.'},
+    {q:'¿Qué es el sistema TETRA en el SSEI?',o:['Tecnología de radio digital para comunicaciones de grupos, equivalente a un walkie avanzado con llamadas grupales, privadas y de datos','Un sistema de megafonía de emergencia en la terminal','El sistema de comunicaciones de la torre de control','Un tipo de antena de largo alcance para emergencias'],a:0,e:'TETRA (TErrestrial Trunked RAdio) es un sistema de radio digital profesional que permite llamadas de grupo (PTT), llamadas privadas, llamadas telefónicas (full dúplex) y mensajes tipo SMS, con cobertura en todo el aeropuerto.'},
+    {q:'¿Qué es el sistema craneal integrado?',o:['Un casco con visera de realidad aumentada para el bombero','Sistema en el casco que convierte las vibraciones del cráneo en señal de voz, eliminando ruido ambiente para las comunicaciones','Un micrófono de concha acústica convencional integrado en el casco','Una cámara de vídeo integrada en el casco'],a:1,e:'El sistema craneal integrado capta las vibraciones del cráneo del hablante y las convierte en señal de voz, eliminando prácticamente todo el ruido exterior. Es especialmente útil en el entorno de ruido intenso de los aeropuertos.'},
+    {q:'¿Qué frase termina una situación de socorro en las comunicaciones aeronáuticas?',o:['MAYDAY CANCELADO','SOCORRO TERMINADO','TRÁFICO DE SOCORRO TERMINADO','FIN DE EMERGENCIA'],a:2,e:'"TRÁFICO DE SOCORRO TERMINADO" es la frase que señala el fin de la situación de socorro en las comunicaciones aeronáuticas. Solo puede iniciarla la estación que controla las comunicaciones de socorro.'},
+    {q:'¿Cuál es el orden de prioridad de los mensajes en radio aeronáutica?',o:['MAYDAY, SECURITE, PAN PAN, meteorología, regularidad','MAYDAY, PAN PAN, radiogoniometría, seguridad de vuelos, meteorología, regularidad','PAN PAN, MAYDAY, SECURITE, regularidad, meteorología','MAYDAY, SECURITE, PAN PAN, regularidad, meteorología'],a:1,e:'Orden de prioridad: 1) MAYDAY (socorro), 2) PAN PAN (urgencia), 3) Radiogoniometría (localización), 4) Seguridad de vuelos, 5) Meteorología, 6) Regularidad de vuelos. En caso de simultáneidad, el de mayor prioridad tiene preferencia.'},
+    {q:'¿Qué se debe hacer si falla la radio estando en el área de maniobras?',o:['Continuar la operación a velocidad reducida','Detenerse inmediatamente y esperar ayuda; no circular sin comunicaciones en área de maniobras','Usar señales luminosas desde el vehículo','Regresar al parque por la ruta más corta sin comunicar'],a:1,e:'Ante fallo de radio en el área de maniobras: DETENERSE inmediatamente y esperar que llegue asistencia. Nunca circular por el área de maniobras sin comunicaciones operativas. Es una norma de seguridad crítica.'},
+    {q:'¿Cómo se realiza una llamada de grupo en TETRA?',o:['Se marca el número del destinatario y se pulsa PTT','Se selecciona el grupo, se pulsa PTT, se espera 1 segundo y se habla (half dúplex)','Se habla directamente sin marcar ni pulsar nada','Se envía un SMS al número del grupo'],a:1,e:'En TETRA, para llamada de grupo: seleccionar el grupo en el terminal, pulsar PTT, esperar 1 segundo (para establecer el canal) y hablar. Es half dúplex: uno habla y el resto escucha, luego se libera el PTT.'},
+    {q:'¿Cuál es la diferencia entre comunicación "half dúplex" y "full dúplex"?',o:['No existe diferencia práctica en radio','Half dúplex: solo uno habla a la vez (walkie-talkie); full dúplex: ambos pueden hablar simultáneamente (teléfono)','Half dúplex usa mayor ancho de banda','Full dúplex no se usa en comunicaciones aeronáuticas'],a:1,e:'Half dúplex: solo uno habla a la vez (como walkie-talkie, requiere PTT). Full dúplex: ambos extremos pueden hablar simultáneamente (como teléfono convencional). El TETRA permite ambos modos según el tipo de llamada.'},
+    {q:'¿Qué debe hacer el bombero si detecta que el micrófono está bloqueado (PTT encallado)?',o:['Seguir usando el equipo en las mismas condiciones','Liberarlo inmediatamente: un PTT bloqueado impide las comunicaciones de todo el canal y puede causar accidentes graves','Aumentar el volumen del receptor','Cambiar a la frecuencia de reserva sin comunicarlo'],a:1,e:'Un PTT bloqueado bloquea todo el canal de comunicación, impidiendo que nadie más pueda transmitir. Es una situación muy peligrosa. El bombero debe detectarlo y liberarlo inmediatamente, comunicándolo a los demás.'},
+    {q:'¿Cómo se pronuncia la letra "R" en el alfabeto fonético OACI?',o:['Radio','Romeo','Roxy','Rambo'],a:1,e:'R = "ROMEO" en el alfabeto OACI. Algunas letras completas para repasar: N=November, O=Oscar, P=Papa, Q=Quebec, R=Romeo, S=Sierra, T=Tango, U=Uniform, V=Victor, W=Whiskey, X=X-ray, Y=Yankee, Z=Zulu.'},
+  ]
+},
+{
+  id:'T9',name:'Categorías SSEI · Técnicas y Tácticas',icon:'🎯',
+  preguntas:[
+    {q:'¿Cuál es el objetivo principal del SSEI en un aeródromo?',o:['Apagar todos los incendios del aeropuerto sin excepción','Salvar vidas en caso de accidente o incidente de aeronave, dentro del aeródromo o en sus inmediaciones','Proteger las instalaciones del aeropuerto frente a incendios','Controlar el tráfico en el área de maniobras'],a:1,e:'El objetivo primordial del SSEI es salvar vidas humanas. Para ello debe: crear y mantener condiciones de supervivencia dentro de la aeronave, proporcionar rutas de escape y rescatar a los que no pueden hacerlo por sí mismos.'},
+    {q:'¿Cuáles son los tres factores más importantes para el salvamento según el SSEI?',o:['Agua, espuma y PQS','Adiestramiento, Rapidez y Equipo (ARE)','Comunicación, Coordinación y Control','Personal, Vehículos y Agentes'],a:1,e:'Los tres factores críticos son ARE: Adiestramiento (formación del personal), Rapidez (velocidad de respuesta) y Equipo (material y vehículos disponibles). Mnemotecnia: "ARE los tres pilares del SSEI".'},
+    {q:'¿Qué categoría SSEI corresponde a aeronaves de longitud entre 24 m y 28 m y anchura de fuselaje hasta 4 m?',o:['Categoría 3','Categoría 4','Categoría 5','Categoría 6'],a:1,e:'La categoría SSEI se determina por la aeronave más larga que opera regularmente. Categoría 4 cubre aeronaves de longitud entre 24 y 28 m con anchura de fuselaje no superior a 4 metros.'},
+    {q:'¿Cuáles son las 7 fases de intervención del SSEI?',o:['Alerta, respuesta, aproximación, ataque, rescate, extinción y revisión','Activación, desplazamiento, localización, evaluación, intervención, extinción y retirada','Notificación, salida, llegada, evaluación, acción, finalización y reporte','Recepción de alarma, evaluación, movilización, respuesta, intervención, extinción y revisión de restos'],a:0,e:'Las 7 fases son: 1)Alerta, 2)Respuesta y evaluación, 3)Aproximación y posicionamiento, 4)Ataque y control, 5)Rescate y evacuación, 6)Extinción y ventilación, 7)Revisión de restos.'},
+    {q:'¿En cuántos minutos debe el SSEI aplicar agente extintor en cualquier punto del área de movimiento?',o:['1 minuto','2 minutos','3 minutos','5 minutos'],a:1,e:'El tiempo de respuesta operacional exige que el SSEI pueda aplicar agente extintor en cualquier punto del área de movimiento en un máximo de 2 minutos (tiempo de respuesta operacional u ORT según OACI).'},
+    {q:'¿Qué es el "área crítica de rescate" en la intervención en aeronave?',o:['La zona del aeropuerto con mayor riesgo de incendio forestal','El área alrededor del fuselaje donde el SSEI debe mantener libre de llamas para permitir la evacuación','La zona de mayor concentración de pasajeros en la terminal','La cabina del avión donde se encuentran los pilotos'],a:1,e:'El área crítica de rescate es la zona alrededor del fuselaje, especialmente las salidas de emergencia y el área de evacuación. El SSEI debe mantenerla libre de llamas y crear las condiciones de supervivencia para que los ocupantes evacuen.'},
+    {q:'¿Qué es la "Situación 1" en la táctica de intervención del SSEI?',o:['Un incendio de menor entidad solo en un motor','La respuesta inicial de un único VSSEI a un accidente de aeronave','Incendio de combustible en la pista sin involucrar la aeronave','Derrame de combustible sin ignición'],a:1,e:'La "Situación 1" describe la respuesta inicial del primer VSSEI que llega, con el equipo mínimo disponible. El equipo inicial (típicamente 4 bomberos + Jefe de Dotación) debe realizar la primera intervención hasta la llegada de refuerzos.'},
+    {q:'¿Cuál es la posición de aproximación recomendada del VSSEI respecto a la aeronave accidentada?',o:['Siempre por el frente del avión para mejor visibilidad','Por barlovento (contra el viento) y lateral al avión para evitar zonas de riesgo','Por sotavento para no interferir con el humo','Por la cola siempre, que es la zona más segura'],a:1,e:'El VSSEI debe aproximarse por barlovento (contra el viento) para evitar el humo y los gases tóxicos, y de forma lateral al avión, evitando el frente (riesgo de explosión de motor/APU) y la zona de tren de aterrizaje.'},
+    {q:'¿Qué zonas de riesgo específico debe conocer el bombero al intervenir en una aeronave?',o:['Solo la zona de combustible y la cabina','Zona del tren de aterrizaje (frenos calientes), motores, oxígeno LOX, combustible, baterías y helicópteros (rotor)','Solo los motores y la zona de pasajeros','Las zonas de carga únicamente'],a:1,e:'Las zonas de riesgo específico en aeronaves: 1)Tren (frenos a 500°C+), 2)Motores (aspiración/escape), 3)Helicópteros (rotor), 4)O₂ líquido (LOX), 5)Combustible (depósitos/derrames), 6)Baterías (tensión residual).'},
+    {q:'¿Qué tipo de ventilación se usa para extraer humo de la cabina de una aeronave?',o:['Ventilación natural por apertura de ventanas','Ventilación mecánica mediante ventiladores de presión positiva o negativa','Ventilación química con absorbentes de humo','No se ventila la cabina durante la intervención'],a:1,e:'Se puede usar ventilación de presión positiva (PPV, empuja aire limpio a través del avión desde una entrada) o negativa (NPV, extrae el humo desde el interior). Los ventiladores axiales o de alta presión son los equipos habituales.'},
+    {q:'¿Cómo se clasifica el nivel de protección del SSEI cuando no puede proporcionar el nivel exigido por la categoría del aeródromo?',o:['Se declara el aeródromo cerrado automáticamente','Se declara un nivel de protección reducido, se notifica al control de tránsito y se registra la reducción','Se mantiene el nivel sin notificar mientras sea temporal','El aeródromo opera con normalidad independientemente del nivel de protección real'],a:1,e:'Si el SSEI no puede proporcionar el nivel de protección exigido (por baja de vehículo, personal insuficiente…), se declara la reducción, se notifica al control de tránsito (ATC) y se registra. Puede implicar reducción de categoría operacional del aeródromo.'},
+    {q:'¿Qué es el "horario operativo" del SSEI?',o:['El horario de 9 a 17 h de los días laborables','El período en que el SSEI está completamente en servicio para responder a emergencias en el aeródromo','El turno de noche exclusivamente','El período de mantenimiento de los vehículos'],a:1,e:'El horario operativo es el período en que el SSEI está plenamente activo y preparado para responder a cualquier emergencia. Fuera de este horario puede haber "horario de servicio" (personal presente pero con limitaciones) o "sin presencia".'},
+    {q:'¿Cuál es el agente extintor mínimo requerido en porcentaje de AFFF para los VSSEI?',o:['1%','3%','6%','9%'],a:1,e:'La concentración mínima de espumógeno AFFF (o equivalent) establecida por la OACI para las soluciones empleadas en aeropuertos es del 3%, aunque algunos sistemas trabajan a 1% o 6% según el tipo de espumógeno y la homologación.'},
+    {q:'¿En qué consiste la "revisión de restos" como séptima fase de la intervención?',o:['Redactar el informe del incidente','Inspección sistemática de la zona después de la extinción para detectar rescoldos, víctimas ocultas y preservar evidencias','Limpiar y reponer los agentes extintores usados','Realizar el debriefing con todo el equipo'],a:1,e:'La revisión de restos (overhaul) consiste en una inspección sistemática de la aeronave y zona afectada tras la extinción para: detectar y extinguir focos residuales (rescoldos), localizar posibles víctimas que no se hayan encontrado, y preservar evidencias para la investigación.'},
+    {q:'¿Cuántas dotaciones mínimas de personal se requieren en el SSEI de un aeródromo categoría 9?',o:['1 jefe + 3 bomberos','2 jefes + 6 bomberos','Depende del número de VSSEI','La normativa OACI no especifica número de personal'],a:2,e:'La dotación mínima de personal del SSEI depende del número de VSSEI requeridos para la categoría. A más categoría, más vehículos y personal. La normativa OACI establece que deben operarse con la dotación mínima para garantizar los tiempos de respuesta.'},
+    {q:'¿Qué técnica de extinción en aeronaves usa agua pulverizada para enfriar la cabina y controlar el fuego?',o:['Ataque por inundación total','Tres D: Dilute, Damp, Disperse (nebulización de alta presión en el interior)','Aplicación directa de espuma en el interior','Cortina de agua perimetral únicamente'],a:1,e:'La técnica "3D" (Dilute, Damp, Disperse) emplea agua nebulizada a muy alta presión proyectada al interior de la aeronave, enfriando la cabina, reduciendo los gases calientes (dilución) y disminuyendo el riesgo de propagación.'},
+    {q:'¿Cuál es el contenido mínimo del plan de evacuación médica en el PEA del aeródromo?',o:['Solo indicar el número de ambulancias disponibles','Procedimientos de triage, punto de reunión de heridos, coordinación con hospitales y vías de evacuación médica','Solo el número de teléfono del hospital más cercano','El inventario del botiquín de cada vehículo SSEI'],a:1,e:'El plan de emergencia médica incluye: procedimientos de triage (clasificación de heridos), designación de punto de reunión de víctimas (PRV), coordinación preestablecida con hospitales y vías y medios de evacuación de heridos.'},
+    {q:'¿Qué es un "incidente de pista" o runway incursion?',o:['Un accidente de aeronave durante el aterrizaje','Cualquier ocurrencia en el aeródromo que afecta o puede afectar la seguridad de las operaciones en pista, incluyendo presencia no autorizada de vehículos o personas','Un fallo del sistema ILS','Un derrame de combustible en la pista'],a:1,e:'Un runway incursion es cualquier ocurrencia en el aeródromo que implica la presencia incorrecta de una aeronave, vehículo o persona en el área protegida designada para los aterrizajes y despegues. Es una de las principales causas de accidentes en aeropuertos.'},
+    {q:'¿Cuál es la clave mnemotécnica para recordar los factores de salvamento del SSEI?',o:['"VEA" — Vehículos, Equipo, Agentes','"ARE" — Adiestramiento, Rapidez, Equipo','"PRE" — Personal, Respuesta, Extintores','"TEA" — Técnica, Eficacia, Agentes'],a:1,e:'"ARE" = Adiestramiento + Rapidez + Equipo. Los tres factores más importantes para el salvamento en emergencias de aeronave, según el manual AENA del Curso Básico de Bomberos de Nuevo Ingreso.'},
+  ]
+},
+{
+  id:'T10',name:'Mercancías Peligrosas',icon:'☢️',
+  preguntas:[
+    {q:'¿Qué organismo regula el transporte de mercancías peligrosas por vía aérea a nivel mundial?',o:['IATA exclusivamente','OACI (Anexo 18: Transporte sin riesgo de MMPP por vía aérea)','FAA (Federal Aviation Administration)','AESA (Agencia Estatal de Seguridad Aérea)'],a:1,e:'La OACI regula el transporte aéreo de MMPP a través de su Anexo 18 ("Transporte sin riesgo de Mercancías Peligrosas por vía aérea") y el Doc. 9284. La IATA desarrolla el IATA DGR (Dangerous Goods Regulations) siguiendo estas normas.'},
+    {q:'¿Cuántos artículos aproximadamente están clasificados como mercancías peligrosas para el transporte aéreo?',o:['Unos 500','Aproximadamente 1.000','Unos 3.000','Más de 10.000'],a:2,e:'Aproximadamente 3.000 artículos están clasificados como mercancías peligrosas para el transporte aéreo. Este número varía con las revisiones periódicas de la normativa.'},
+    {q:'¿Qué clase de MMPP engloba los explosivos?',o:['Clase 1','Clase 2','Clase 3','Clase 4'],a:0,e:'Clase 1 = Explosivos. Se subdivide en 6 subclases según el tipo de riesgo y el comportamiento en caso de incidente. Ejemplo: 1.1 = riesgo de explosión en masa, 1.4 = riesgo menor de explosión.'},
+    {q:'¿Qué clase de MMPP son los líquidos inflamables?',o:['Clase 2','Clase 3','Clase 4','Clase 5'],a:1,e:'Clase 3 = Líquidos inflamables (punto de inflamación ≤ 60°C). Incluye combustibles, solventes, pinturas, etc. Representan un porcentaje muy elevado de las MMPP transportadas por avión.'},
+    {q:'¿Qué clase de MMPP son los gases?',o:['Clase 1','Clase 2','Clase 3','Clase 6'],a:1,e:'Clase 2 = Gases (comprimidos, licuados, en solución, refrigerados o aerosoles). Se subclasifica en 2.1 (inflamable), 2.2 (no inflamable, no tóxico) y 2.3 (tóxico). Ejemplo: botella de O₂ medicinal = Clase 2.2.'},
+    {q:'¿Qué clase de MMPP son las materias radiactivas?',o:['Clase 6','Clase 7','Clase 8','Clase 9'],a:1,e:'Clase 7 = Materias radiactivas. Se clasifican en tres categorías según el índice de radiación en la superficie del bulto: Categoría I (blanca, ≤ 5 μSv/h), Categoría II (amarilla, ≤ 500 μSv/h) y Categoría III (amarilla, > 500 μSv/h).'},
+    {q:'¿Qué es el BLEVE y cuándo ocurre?',o:['Explosión de vapores de combustible en bodega de avión','Boiling Liquid Expanding Vapour Explosion: explosión por vaporización explosiva de un líquido cuando su recipiente falla bajo fuego','Fuego de baja intensidad en depósito con espuma','Explosión química de mezclas binarias'],a:1,e:'BLEVE (Boiling Liquid Expanding Vapour Explosion): ocurre cuando un recipiente que contiene líquido a presión (gas licuado, criogénico) falla por calentamiento externo. El líquido se vaporiza violentamente causando una explosión y una bola de fuego.'},
+    {q:'¿Cuál es la diferencia fundamental entre BLEVE y Boilover?',o:['No hay diferencia, son el mismo fenómeno','BLEVE: recipiente cerrado con gas licuado bajo presión. Boilover: recipiente abierto con líquido inflamable ardiendo + agua en el fondo que se vaporiza explosivamente','BLEVE ocurre en el mar; Boilover en tierra','BLEVE es más peligroso porque produce llamas más altas'],a:1,e:'BLEVE = recipiente CERRADO + gas licuado bajo presión + fallo del recipiente (explosión + bola de fuego). Boilover = recipiente ABIERTO + líquido inflamable ardiendo + agua en el fondo que se vaporiza y arrastra el combustible en llamas hacia el exterior.'},
+    {q:'¿Cuál es el punto de inflamación del JET A-1?',o:['−40°C','−23°C','38°C','60°C'],a:2,e:'El JET A-1 tiene un punto de inflamación de 38°C (temperatura mínima a la que emite vapores inflamables). AVGAS 100LL tiene −40°C y JET B −23°C. Por esto el JET A-1 es más seguro en tierra que el JET B.'},
+    {q:'¿Cuál es el punto de inflamación del AVGAS 100LL?',o:['−40°C','−23°C','38°C','55°C'],a:0,e:'El AVGAS 100LL (gasolina de aviación) tiene un punto de inflamación de −40°C, lo que lo hace extremadamente peligroso en cualquier temperatura ambiente. Se usa en motores de pistón de aviación general.'},
+    {q:'¿Cuántas veces aumenta de volumen el agua al evaporarse durante la extinción?',o:['170 veces','700 veces','1.700 veces','3.400 veces'],a:2,e:'El agua aumenta 1.700 veces su volumen al pasar a vapor. Este dato es clave para entender el Boilover: el agua en el fondo del depósito en llamas se convierte en vapor y expande 1.700 veces, arrastrando el combustible ardiendo.'},
+    {q:'¿Cuál es la dimensión mínima de una etiqueta de MMPP en un bulto de transporte aéreo?',o:['10 × 10 cm','15 × 15 cm','25 × 25 cm','30 × 30 cm'],a:2,e:'La dimensión mínima de las etiquetas de peligro de las MMPP es de 25 × 25 cm (para bultos de tamaño normal). Estas etiquetas indican la clase de peligro y deben ser visibles desde el exterior del embalaje.'},
+    {q:'¿Qué significa un valor de pH inferior a 2 en una sustancia?',o:['La sustancia es básica fuerte','La sustancia es altamente ácida (peligro extremo)','La sustancia es neutra','La sustancia es moderadamente ácida'],a:1,e:'Un pH < 2 indica una sustancia altamente ácida con peligro extremo de corrosión química. Equivalentemente, un pH > 12 indica peligro extremo por basicidad. En ambos casos se trata de corrosivos de Clase 8.'},
+    {q:'¿Qué clase de MMPP son las materias corrosivas?',o:['Clase 6','Clase 7','Clase 8','Clase 9'],a:2,e:'Clase 8 = Materias corrosivas: sustancias que por acción química causan daños graves a los tejidos vivos o a otros materiales (metales). Incluye ácidos y bases fuertes.'},
+    {q:'¿Qué es la temperatura de autoignición del JET A-1?',o:['38°C','100°C','245°C','450°C'],a:2,e:'La temperatura de autoignición del JET A-1 es de 245°C (temperatura a la que se inflama espontáneamente sin fuente de ignición externa). El AVGAS 100LL tiene 450°C de autoignición.'},
+    {q:'¿Cuáles son los principios de intervención del SSEI ante un incidente con MMPP?',o:['Identificar, confinar, neutralizar y limpiar','Identificar el agente, protegerse adecuadamente, aislar la zona, notificar y actuar según el protocolo MMPP','Extinguir, ventilar y evacuar','Solo evacuar y esperar a equipos especializados'],a:1,e:'Los principios de intervención ante MMPP son: 1)Identificar el agente (etiquetas, fichas seguridad, UN number), 2)Protección adecuada (nivel de EPI correcto), 3)Aislar la zona, 4)Notificar a los servicios competentes, 5)Actuar según protocolo específico de la sustancia.'},
+    {q:'¿Qué es el número ONU (UN Number) en el transporte de MMPP?',o:['El código de identificación de la aerolínea transportista','Un número de 4 dígitos que identifica unívocamente cada sustancia o artículo peligroso','El número de permiso de transporte especial','El código de color de la etiqueta de peligro'],a:1,e:'El número ONU (UN Number) es un código de 4 dígitos asignado por las Naciones Unidas a cada sustancia o artículo peligroso, identificándolo de forma unívoca a nivel internacional (p.ej. UN 1203 = gasolina, UN 1072 = oxígeno comprimido).'},
+    {q:'¿Cuál es el punto de inflamación que diferencia un líquido inflamable de un líquido combustible?',o:['30°C','45°C','60°C','100°C'],a:2,e:'Líquido inflamable: punto de inflamación ≤ 60°C (Clase 3). Líquido combustible: punto de inflamación > 60°C. Por ello el JET A-1 (38°C) es un líquido inflamable (más peligroso en transporte) y ciertos aceites con punto > 60°C son combustibles (menos regulados).'},
+    {q:'¿Qué clase de MMPP son los peróxidos orgánicos?',o:['Clase 4','Clase 5 subclase 5.2','Clase 6','Clase 8'],a:1,e:'Los peróxidos orgánicos son la Subclase 5.2. La Clase 5 engloba: 5.1 (materias comburentes/oxidantes) y 5.2 (peróxidos orgánicos). Son especialmente peligrosos por su sensibilidad al calor y tendencia a reaccionar explosivamente.'},
+    {q:'¿Qué absorbentes NO deben usarse para neutralizar un ácido derramado?',o:['Arena seca','Absorbentes específicos para ácidos','Materiales combustibles como aserrín o material orgánico','Tierra arcillosa'],a:2,e:'Los materiales combustibles (aserrín, materiales orgánicos) nunca deben usarse para absorber ácidos fuertes o corrosivos, ya que la reacción exotérmica puede producir ignición. Se usan arena, tierra o absorbentes específicos para ácidos.'},
+  ]
+}
+];
+
+// ═══════════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════════
+let state = {
+  mode: null, // 'tema' | 'simulacro' | 'fail'
+  temaId: null,
+  questions: [],
+  current: 0,
+  answers: [],
+  score: 0,
+  fails: 0,
+  lastTestInfo: null,
+};
+
+// STORAGE
+function saveStats(correct, wrong, temaId) {
+  let s = JSON.parse(localStorage.getItem('bna_stats') || '{"total_ok":0,"total_fail":0,"by_tema":{}}');
+  s.total_ok += correct;
+  s.total_fail += wrong;
+  if (temaId) {
+    if (!s.by_tema[temaId]) s.by_tema[temaId] = {ok:0,fail:0};
+    s.by_tema[temaId].ok += correct;
+    s.by_tema[temaId].fail += wrong;
+  }
+  localStorage.setItem('bna_stats', JSON.stringify(s));
+}
+function getStats() {
+  return JSON.parse(localStorage.getItem('bna_stats') || '{"total_ok":0,"total_fail":0,"by_tema":{}}');
+}
+function saveFailedQ(temaId, qIdx) {
+  let f = JSON.parse(localStorage.getItem('bna_failed') || '{}');
+  if (!f[temaId]) f[temaId] = [];
+  if (!f[temaId].includes(qIdx)) f[temaId].push(qIdx);
+  localStorage.setItem('bna_failed', JSON.stringify(f));
+}
+function clearFailed() {
+  localStorage.removeItem('bna_failed');
+}
+function getFailed() {
+  return JSON.parse(localStorage.getItem('bna_failed') || '{}');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function showHome() {
+  updateHomeStats();
+  showScreen('screenHome');
+}
+function showTopics() {
+  buildTopicGrid();
+  showScreen('screenTopics');
+}
+function confirmBack() {
+  if (state.current > 0 && state.current < state.questions.length) {
+    if (!confirm('¿Salir del test? Perderás el progreso.')) return;
+  }
+  showHome();
+}
+
+function updateHomeStats() {
+  const s = getStats();
+  const total = s.total_ok + s.total_fail;
+  document.getElementById('statCorrect').textContent = s.total_ok;
+  document.getElementById('statWrong').textContent = s.total_fail;
+  document.getElementById('statPct').textContent = total > 0 ? Math.round(s.total_ok/total*100)+'%' : '—';
+}
+
+function buildTopicGrid() {
+  const s = getStats();
+  const grid = document.getElementById('topicGrid');
+  grid.innerHTML = '';
+  TEMAS.forEach(t => {
+    const ts = s.by_tema[t.id] || {ok:0,fail:0};
+    const total = ts.ok + ts.fail;
+    const pct = total > 0 ? Math.round(ts.ok/total*100) : -1;
+    let cls = 'none', txt = '—';
+    if (pct >= 0) {
+      txt = pct + '%';
+      cls = pct >= 75 ? 'high' : pct >= 50 ? 'mid' : 'low';
+    }
+    const div = document.createElement('div');
+    div.className = 'topic-btn';
+    div.innerHTML = `
+      <span class="topic-num">${t.id}</span>
+      <div class="topic-info">
+        <div class="topic-name">${t.icon} ${t.name}</div>
+        <div class="topic-count">${t.preguntas.length} preguntas</div>
+      </div>
+      <span class="topic-score ${cls}">${txt}</span>
+    `;
+    div.onclick = () => startTema(t.id);
+    grid.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// TEST LOGIC
+// ═══════════════════════════════════════════════════════════════════
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function startTema(temaId) {
+  const tema = TEMAS.find(t => t.id === temaId);
+  state.mode = 'tema';
+  state.temaId = temaId;
+  state.questions = shuffle(tema.preguntas).map((q,i) => ({...q, _idx:i, _tema:temaId}));
+  state.lastTestInfo = {label: tema.id + ' · ' + tema.name};
+  launchTest();
+}
+
+function startSimulacro() {
+  // 4 preguntas por tema = 40 total
+  let qs = [];
+  TEMAS.forEach(t => {
+    const shuffled = shuffle(t.preguntas);
+    shuffled.slice(0,4).forEach((q,i) => qs.push({...q, _idx:i, _tema:t.id}));
+  });
+  state.mode = 'simulacro';
+  state.temaId = null;
+  state.questions = shuffle(qs);
+  state.lastTestInfo = {label:'SIMULACRO · 10 TEMAS'};
+  launchTest();
+}
+
+function startFail() {
+  const failed = getFailed();
+  let qs = [];
+  TEMAS.forEach(t => {
+    const idxs = failed[t.id] || [];
+    idxs.forEach(i => {
+      if (t.preguntas[i]) qs.push({...t.preguntas[i], _idx:i, _tema:t.id});
+    });
+  });
+  if (qs.length === 0) {
+    showToast('¡No hay fallos registrados! 🎉');
+    return;
+  }
+  state.mode = 'fail';
+  state.temaId = null;
+  state.questions = shuffle(qs);
+  state.lastTestInfo = {label:'REPASO · FALLOS (' + qs.length + ')'};
+  launchTest();
+}
+
+function launchTest() {
+  state.current = 0;
+  state.score = 0;
+  state.fails = 0;
+  state.answers = [];
+  document.getElementById('testLabel').textContent = state.lastTestInfo.label;
+  showScreen('screenTest');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = state.questions[state.current];
+  const total = state.questions.length;
+  const pct = (state.current / total * 100).toFixed(0);
+
+  document.getElementById('testProg').textContent = (state.current+1) + '/' + total;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('liveOk').textContent = state.score;
+  document.getElementById('liveFail').textContent = state.fails;
+  document.getElementById('liveLeft').textContent = total - state.current;
+  document.getElementById('qNum').textContent = 'PREGUNTA ' + (state.current+1);
+  document.getElementById('qText').textContent = q.q;
+
+  // Shuffle options
+  const indices = shuffle([0,1,2,3]);
+  const correctOriginal = q.a;
+  let shuffledCorrect = 0;
+  const opts = indices.map((origIdx, newIdx) => {
+    if (origIdx === correctOriginal) shuffledCorrect = newIdx;
+    return q.o[origIdx];
+  });
+
+  const letters = ['A','B','C','D'];
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.dataset.idx = i;
+    btn.dataset.correct = shuffledCorrect;
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(btn, i, shuffledCorrect, q);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('feedbackBox').className = 'feedback-box';
+  document.getElementById('feedbackBox').textContent = '';
+  const nb = document.getElementById('nextBtn');
+  nb.className = 'next-btn primary';
+  nb.style.display = 'none';
+  nb.textContent = state.current === total-1 ? '📊 VER RESULTADO' : 'SIGUIENTE →';
+}
+
+function selectAnswer(btn, selected, correct, q) {
+  // Disable all
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+
+  const isCorrect = selected === correct;
+  if (isCorrect) {
+    btn.classList.add('correct');
+    state.score++;
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt-btn')[correct].classList.add('correct');
+    state.fails++;
+    saveFailedQ(q._tema, q._idx);
+  }
+
+  const fb = document.getElementById('feedbackBox');
+  fb.textContent = q.e;
+  fb.className = 'feedback-box show' + (isCorrect ? '' : ' wrong');
+
+  state.answers.push(isCorrect);
+
+  const nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  if (state.current === state.questions.length-1) {
+    nb.className = 'next-btn finish';
+    nb.textContent = '📊 VER RESULTADO';
+  } else {
+    nb.className = 'next-btn primary';
+    nb.textContent = 'SIGUIENTE →';
+  }
+}
+
+function nextQuestion() {
+  state.current++;
+  if (state.current >= state.questions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  const total = state.questions.length;
+  const ok = state.score;
+  const fail = state.fails;
+  const pct = Math.round(ok/total*100);
+  const pass = pct >= 70;
+
+  document.getElementById('resScore').textContent = ok + '/' + total;
+  document.getElementById('resPct').textContent = pct + '%';
+  document.getElementById('resVerdict').textContent = pass ? '✅ APROBADO' : '❌ SUSPENDIDO';
+  document.getElementById('resVerdict').className = 'results-verdict ' + (pass ? 'pass' : 'fail');
+  document.getElementById('resOk').textContent = ok;
+  document.getElementById('resFail').textContent = fail;
+  document.getElementById('resOkBar').style.width = (ok/total*100) + '%';
+  document.getElementById('resFailBar').style.width = (fail/total*100) + '%';
+
+  let msg = '';
+  if (pct >= 90) msg = '🔥 Excelente — dominas el temario';
+  else if (pct >= 75) msg = '✅ Muy bien — sigue así';
+  else if (pct >= 60) msg = '⚠️ Bien, pero refuerza los fallos';
+  else msg = '📚 Revisa el temario y repite el test';
+  document.getElementById('resFeedback').textContent = msg;
+
+  saveStats(ok, fail, state.temaId);
+  showScreen('screenResults');
+}
+
+function retryTest() {
+  if (state.mode === 'tema') startTema(state.temaId);
+  else if (state.mode === 'simulacro') startSimulacro();
+  else startFail();
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// PWA INSTALL
+// ═══════════════════════════════════════════════════════════════════
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').style.display = 'flex';
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const {outcome} = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') {
+    document.getElementById('installBanner').style.display = 'none';
+    showToast('✅ App instalada correctamente');
+  }
+  deferredPrompt = null;
+});
+window.addEventListener('appinstalled', () => {
+  document.getElementById('installBanner').style.display = 'none';
+});
+
+// SERVICE WORKER
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      console.log('SW registered');
+    }).catch(() => {});
+  });
+}
+
+// ONLINE/OFFLINE
+function updateOnlineStatus() {
+  const badge = document.getElementById('offlineBadge');
+  badge.style.display = navigator.onLine ? 'none' : 'inline';
+}
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+updateOnlineStatus();
+
+// INIT
+showHome();
+</script>
+</body>
+</html>
